@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievement First Diagnostic Dashboard — Draft 1</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --blue: #7287e2;
+  --navy: #1a2b6d;
+  --navy-light: #243785;
+  --blue-mid: #4a5fba;
+  --blue-light: #e8ebfa;
+  --blue-pale: #f4f5fd;
+  --gold: #e8d33f;
+  --gold-dark: #c9b800;
+  --teal: #8aaa79;
+  --teal-dark: #5d8050;
+  --orange: #dd8328;
+  --red: #f46748;
+  --red-dark: #c94830;
+  --white: #ffffff;
+  --gray-50: #f8f9fc;
+  --gray-100: #f0f2f8;
+  --gray-200: #e2e6f0;
+  --gray-300: #c8cedf;
+  --gray-400: #8f98bb;
+  --gray-600: #4a5275;
+  --gray-800: #232840;
+  --text: #1a1f3a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Source Sans 3', sans-serif; background: var(--gray-50); color: var(--text); min-height: 100vh; font-size: 14px; }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--navy);
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(26,43,109,.35);
+}
+.topbar-brand { display: flex; align-items: center; gap: 14px; }
+.topbar-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: #fff; letter-spacing: .01em; }
+.draft-pill {
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.topbar-meta { font-size: 11px; color: rgba(255,255,255,.45); }
+
+/* ── PAGE NAV ── */
+.page-nav {
+  background: var(--navy-light);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.page-btn {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,.5);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 13px 18px;
+  cursor: pointer;
+  transition: all .18s;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.page-btn:hover { color: rgba(255,255,255,.8); }
+.page-btn.active { color: #fff; border-bottom-color: var(--gold); }
+
+/* ── ROLE BAR ── */
+.role-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: stretch;
+  padding: 0 28px;
+  gap: 0;
+}
+.role-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); display: flex; align-items: center; margin-right: 12px; }
+.role-btn {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-400);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 13px 18px;
+  cursor: pointer;
+  transition: all .18s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.role-btn:hover { color: var(--navy); }
+.role-btn.active { color: var(--navy); border-bottom-color: var(--blue); }
+.role-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── CONTROL BAR ── */
+.control-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ctrl-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); margin-right: 4px; }
+.filter-btn {
+  padding: 5px 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all .15s;
+}
+.filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+.filter-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.compare-btn {
+  padding: 5px 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all .15s;
+  display: flex; align-items: center; gap: 5px;
+}
+.compare-btn:hover { border-color: var(--navy); color: var(--navy); }
+.compare-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.vdiv { width: 1px; height: 20px; background: var(--gray-200); margin: 0 6px; }
+.pdf-btn {
+  margin-left: auto;
+  padding: 6px 16px;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .15s;
+  letter-spacing: .02em;
+}
+.pdf-btn:hover { background: var(--blue-mid); }
+
+/* ── COMPARE MODAL ── */
+.compare-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,43,109,.6);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+}
+.compare-modal.open { display: flex; }
+.compare-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px 32px;
+  width: 480px;
+  max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(26,43,109,.25);
+}
+.compare-box h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+.compare-box p { font-size: 12px; color: var(--gray-400); margin-bottom: 20px; }
+.region-checkboxes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.region-check {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .15s;
+  font-size: 13px; font-weight: 600; color: var(--gray-600);
+}
+.region-check:hover { border-color: var(--blue); color: var(--navy); }
+.region-check.selected { border-color: var(--blue); background: var(--blue-pale); color: var(--navy); }
+.region-check input { display: none; }
+.region-check-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.modal-btn { padding: 8px 20px; border-radius: 7px; font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; border: none; }
+.modal-btn.primary { background: var(--navy); color: #fff; }
+.modal-btn.secondary { background: var(--gray-100); color: var(--gray-600); }
+
+/* ── MAIN ── */
+.main { padding: 22px 28px; }
+
+/* ── RATIONALE BOX ── */
+.rationale {
+  background: linear-gradient(135deg, var(--blue-pale), #fff);
+  border: 1px solid var(--blue-light);
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.rationale-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.rationale-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); }
+.rationale-toggle { font-size: 12px; color: var(--gray-400); transition: transform .2s; }
+.rationale-toggle.open { transform: rotate(180deg); }
+.rationale-body { padding: 0 16px 14px; font-size: 13px; line-height: 1.6; color: var(--gray-600); display: none; }
+.rationale-body.open { display: block; }
+
+/* ── SECTION HEADER ── */
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.sec-title { font-family: 'DM Serif Display', serif; font-size: 21px; color: var(--navy); }
+.sec-sub { font-size: 12px; color: var(--gray-400); }
+
+/* ── KPI GRID ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.kpi {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--blue);
+  box-shadow: 0 1px 4px rgba(114,135,226,.07);
+  transition: transform .15s;
+}
+.kpi:hover { transform: translateY(-2px); }
+.kpi.red { border-left-color: var(--red); }
+.kpi.gold { border-left-color: var(--gold-dark); }
+.kpi.teal { border-left-color: var(--teal); }
+.kpi.navy { border-left-color: var(--navy); }
+.kpi.orange { border-left-color: var(--orange); }
+.kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-400); margin-bottom: 5px; }
+.kpi-val { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--navy); line-height: 1; margin-bottom: 3px; }
+.kpi-sub { font-size: 11px; color: var(--gray-400); }
+.kpi-trend { font-size: 11px; font-weight: 700; margin-top: 4px; }
+.up { color: var(--red); } .dn { color: var(--teal-dark); }
+
+/* ── ALERT ── */
+.alert {
+  background: #fff5f3;
+  border: 1px solid #fcd5cc;
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-size: 13px;
+  color: #7a2a1a;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── CHART LAYOUTS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.grid-wide { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; margin-bottom: 18px; }
+.grid-wide-r { display: grid; grid-template-columns: 2fr 3fr; gap: 14px; margin-bottom: 18px; }
+.span2 { grid-column: 1 / -1; }
+
+/* ── CARD ── */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(114,135,226,.07);
+}
+.card-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.card-sub { font-size: 11px; color: var(--gray-400); margin-bottom: 14px; }
+.chart-wrap { position: relative; }
+
+/* ── REGION CARDS ── */
+.region-strip { display: grid; gap: 12px; margin-bottom: 18px; }
+.region-strip.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.region-strip.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.region-strip.cols-1 { grid-template-columns: 1fr; max-width: 380px; }
+.reg-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(114,135,226,.07);
+  border-top: 4px solid var(--blue);
+}
+.reg-card.ct { border-top-color: var(--blue); }
+.reg-card.ny { border-top-color: var(--teal); }
+.reg-card.ri { border-top-color: var(--gold-dark); }
+.reg-name { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+.reg-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+.reg-row-lbl { color: var(--gray-400); }
+.reg-row-val { font-weight: 700; color: var(--text); }
+.mini-bar { height: 5px; border-radius: 3px; background: var(--gray-100); overflow: hidden; display: flex; margin-top: 10px; }
+.mb-seg { height: 100%; }
+
+/* ── TABLE ── */
+.table-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(114,135,226,.07); margin-bottom: 18px; overflow: hidden; }
+.table-head { padding: 16px 20px 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); padding: 8px 14px; border-bottom: 2px solid var(--gray-100); white-space: nowrap; }
+td { padding: 9px 14px; font-size: 12px; border-bottom: 1px solid var(--gray-100); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--gray-50); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+.b-red { background: #fde8e3; color: var(--red-dark); }
+.b-gold { background: #fdf6d0; color: #8a7000; }
+.b-teal { background: #eaf3e6; color: var(--teal-dark); }
+.b-blue { background: var(--blue-light); color: var(--navy); }
+.b-gray { background: var(--gray-100); color: var(--gray-400); }
+
+/* ── FUNNEL BARS ── */
+.funnel-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.fn-lbl { width: 130px; font-size: 11px; color: var(--gray-600); flex-shrink: 0; }
+.fn-wrap { flex: 1; height: 20px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
+.fn-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 7px; font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; }
+.fn-val { width: 44px; text-align: right; font-size: 11px; font-weight: 700; color: var(--navy); flex-shrink: 0; }
+
+/* ── SPED SCHOOL GRID ── */
+.sped-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.sped-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 4px rgba(114,135,226,.07);
+  border-top: 3px solid var(--gray-200);
+}
+.sped-card.hi { border-top-color: var(--red); }
+.sped-card.med { border-top-color: var(--orange); }
+.sped-card.lo { border-top-color: var(--teal); }
+.sped-name { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.sped-row { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; color: var(--gray-400); }
+.sped-val { font-weight: 700; color: var(--text); }
+
+/* ── YOY COMPARISON TOGGLE ── */
+.yoy-bar {
+  background: var(--blue-pale);
+  border: 1px solid var(--blue-light);
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: var(--navy);
+}
+.yoy-bar.show { display: flex; }
+.yoy-legend { display: flex; align-items: center; gap: 6px; }
+.yoy-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── PDF OVERLAY ── */
+.pdf-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,43,109,.75);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.pdf-overlay.show { display: flex; }
+.spinner { width: 38px; height: 38px; border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media(max-width:900px) {
+  .grid-2,.grid-3,.grid-wide,.grid-wide-r,.region-strip { grid-template-columns: 1fr; }
+  .main { padding: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="pdf-overlay" id="pdfOverlay"><div class="spinner"></div><div>Generating report…</div></div>
+
+<!-- Compare Modal -->
+<div class="compare-modal" id="compareModal">
+  <div class="compare-box">
+    <h3>Compare regions</h3>
+    <p>Select two or more regions to view side-by-side. Charts and tables will update to show each region together.</p>
+    <div class="region-checkboxes">
+      <label class="region-check selected" id="cc-ct" onclick="toggleCompare('ct')">
+        <span class="region-check-dot" style="background:var(--blue)"></span> Connecticut
+      </label>
+      <label class="region-check" id="cc-ny" onclick="toggleCompare('ny')">
+        <span class="region-check-dot" style="background:var(--teal)"></span> New York
+      </label>
+      <label class="region-check" id="cc-ri" onclick="toggleCompare('ri')">
+        <span class="region-check-dot" style="background:var(--gold-dark)"></span> Rhode Island
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn secondary" onclick="closeCompare()">Cancel</button>
+      <button class="modal-btn primary" onclick="applyCompare()">Apply comparison</button>
+    </div>
+  </div>
+</div>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <span class="topbar-title">Achievement First Diagnostic Dashboard</span>
+    <span class="draft-pill">Draft 1</span>
+  </div>
+  <div class="topbar-meta">Synthetic data · For demonstration only · SY 2026-27</div>
+</div>
+
+<!-- Page Nav -->
+<div class="page-nav">
+  <button class="page-btn active" id="pnav-summary" onclick="switchPage('summary')">📊 Network Summary</button>
+  <button class="page-btn" id="pnav-sped" onclick="switchPage('sped')">🎯 SPED Deep Dive</button>
+  <button class="page-btn" id="pnav-roles" onclick="switchPage('roles')">👤 Role Views</button>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: NETWORK SUMMARY                       -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page active" id="page-summary">
+
+  <!-- Role Bar -->
+  <div class="role-bar" style="display:none"></div>
+
+  <!-- Control Bar -->
+  <div class="control-bar">
+    <span class="ctrl-label">Region</span>
+    <button class="filter-btn active" id="s-reg-all" onclick="setSummaryRegion('all')">All</button>
+    <button class="filter-btn" id="s-reg-ct" onclick="setSummaryRegion('ct')">Connecticut</button>
+    <button class="filter-btn" id="s-reg-ny" onclick="setSummaryRegion('ny')">New York</button>
+    <button class="filter-btn" id="s-reg-ri" onclick="setSummaryRegion('ri')">Rhode Island</button>
+    <div class="vdiv"></div>
+    <button class="compare-btn" id="compareToggleBtn" onclick="openCompare()">⇄ Compare regions</button>
+    <div class="vdiv"></div>
+    <span class="ctrl-label">Year</span>
+    <button class="filter-btn active" id="s-yr-now" onclick="setSummaryYear('2627')">2026-27</button>
+    <button class="filter-btn" id="s-yr-yoy" onclick="setSummaryYear('yoy')">Year-on-Year</button>
+    <button class="pdf-btn" onclick="generatePDF()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      PDF Report
+    </button>
+  </div>
+
+  <div class="main" id="summary-main">
+    <div class="sec-head">
+      <span class="sec-title" id="summary-title">Network overview</span>
+      <span class="sec-sub" id="summary-sub">All regions · SY 2026-27</span>
+    </div>
+
+    <div class="alert" id="summary-alert">
+      ⚠️ <strong>Critical — network:</strong> CT SPED open rate has risen from 20% to 65%. RI overall open rate has doubled to 35% with return rate collapsed to 46%. NY return rate fell 17pp in a single season — the steepest decline network-wide.
+    </div>
+
+    <div class="yoy-bar" id="yoyBar">
+      <strong>Year-on-Year mode:</strong> Charts show 2023-24 vs 2026-27 side by side.
+      <span class="yoy-legend"><span class="yoy-dot" style="background:var(--gray-300)"></span>2023-24 baseline</span>
+      <span class="yoy-legend"><span class="yoy-dot" style="background:var(--blue)"></span>2026-27 current</span>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid" id="summary-kpis">
+      <div class="kpi red"><div class="kpi-lbl">Total Open Seats</div><div class="kpi-val" id="k-open">142</div><div class="kpi-sub">All regions</div><div class="kpi-trend up">↑ +38 vs same point 23-24</div></div>
+      <div class="kpi teal"><div class="kpi-lbl">Confirmed Returns</div><div class="kpi-val" id="k-ret">361</div><div class="kpi-sub">59% return rate</div></div>
+      <div class="kpi gold"><div class="kpi-lbl">In Process</div><div class="kpi-val" id="k-proc">28</div><div class="kpi-sub">Finalist + Offer Out</div></div>
+      <div class="kpi navy"><div class="kpi-lbl">Filled YTD</div><div class="kpi-val" id="k-fill">3</div><div class="kpi-sub">SY hires confirmed</div></div>
+      <div class="kpi orange"><div class="kpi-lbl">Not Filling</div><div class="kpi-val" id="k-nfs">75</div><div class="kpi-sub">Seats removed</div></div>
+    </div>
+
+    <!-- Region cards (dynamic) -->
+    <div class="region-strip cols-3" id="region-cards"></div>
+
+    <!-- Main charts -->
+    <div class="grid-2" id="summary-charts-1">
+      <div class="card">
+        <div class="card-title">Open seats by role type</div>
+        <div class="card-sub" id="open-role-sub">Network total · current season</div>
+        <div class="chart-wrap"><canvas id="ch-open-role" height="230"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Return rate — year over year</div>
+        <div class="card-sub">% of positions confirmed returning, by region</div>
+        <div class="chart-wrap"><canvas id="ch-yoy-ret" height="230"></canvas></div>
+      </div>
+    </div>
+
+    <!-- YOY comparison chart — shown in YOY mode -->
+    <div class="grid-2" id="yoy-compare-section" style="display:none">
+      <div class="card">
+        <div class="card-title">Open rate: 2023-24 vs 2026-27</div>
+        <div class="card-sub">% of positions open, by region</div>
+        <div class="chart-wrap"><canvas id="ch-yoy-open" height="230"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Candidate funnel: 2023-24 vs 2026-27</div>
+        <div class="card-sub">Network-level applicant-to-hire conversion</div>
+        <div class="chart-wrap"><canvas id="ch-yoy-funnel" height="230"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Hiring velocity -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-title">Hiring velocity — school-year hires by month</div>
+      <div class="card-sub">2026-27 actual pace vs 2023-24 baseline · open seats grew ~300% Jan–May in prior year</div>
+      <div class="chart-wrap"><canvas id="ch-velocity" height="150"></canvas></div>
+    </div>
+
+    <!-- At-risk table -->
+    <div class="table-card">
+      <div class="table-head">
+        <div class="card-title">Schools requiring immediate attention</div>
+        <div class="card-sub" style="margin-bottom:14px">Ranked by open rate · current season · <em>synthetic data</em></div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>School</th><th>Region</th><th>Total</th><th>Open</th><th>Open Rate</th><th>SPED Open</th><th>Risk</th></tr></thead>
+        <tbody id="summary-table-body"></tbody></table>
+      </div>
+    </div>
+
+    <!-- Source channel -->
+    <div class="grid-wide-r">
+      <div class="card">
+        <div class="card-title">Offer acceptance rate by region — 2023-24</div>
+        <div class="card-sub">CT and RI trail NY by 8 percentage points</div>
+        <div class="chart-wrap"><canvas id="ch-offer-acc" height="220"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Source channel effectiveness — 2023-24</div>
+        <div class="card-sub">Referral = 40% of hires; lowest volume, highest conversion</div>
+        <div class="chart-wrap"><canvas id="ch-source" height="220"></canvas></div>
+      </div>
+    </div>
+
+  </div><!-- /summary-main -->
+</div><!-- /page-summary -->
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: SPED DEEP DIVE                        -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page" id="page-sped">
+  <div class="control-bar">
+    <span class="ctrl-label">Region</span>
+    <button class="filter-btn active" id="sp-reg-all" onclick="setSpedRegion('all')">All</button>
+    <button class="filter-btn" id="sp-reg-ct" onclick="setSpedRegion('ct')">Connecticut</button>
+    <button class="filter-btn" id="sp-reg-ny" onclick="setSpedRegion('ny')">New York</button>
+    <button class="filter-btn" id="sp-reg-ri" onclick="setSpedRegion('ri')">Rhode Island</button>
+    <button class="pdf-btn" style="margin-left:auto" onclick="generatePDF()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      PDF Report
+    </button>
+  </div>
+
+  <div class="main">
+    <div class="sec-head">
+      <span class="sec-title">SPED deep dive</span>
+      <span class="sec-sub">Diagnostic pilot · CT focus · 2023-24 → 2026-27</span>
+    </div>
+
+    <div class="alert">
+      🔍 <strong>Diagnostic question:</strong> Is the SPED problem a <em>supply</em> failure (not enough applicants) or a <em>retention</em> failure (teachers hired but not staying)? The data points strongly to retention — CT SPED return rate collapsed from 58% to 30% in three years.
+    </div>
+
+    <!-- SPED KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi red"><div class="kpi-lbl">CT SPED Open</div><div class="kpi-val">13</div><div class="kpi-sub">of 20 tracked seats</div><div class="kpi-trend up">↑ from 12/59 in 2023-24</div></div>
+      <div class="kpi red"><div class="kpi-lbl">CT SPED Open Rate</div><div class="kpi-val">65%</div><div class="kpi-sub">vs 20% in 2023-24</div></div>
+      <div class="kpi orange"><div class="kpi-lbl">CT SPED Return Rate</div><div class="kpi-val">30%</div><div class="kpi-sub">vs 58% in 2023-24</div></div>
+      <div class="kpi teal"><div class="kpi-lbl">NY SPED Open Rate</div><div class="kpi-val">38%</div><div class="kpi-sub">vs 12% in 2023-24</div></div>
+      <div class="kpi gold"><div class="kpi-lbl">RI SPED Open Rate</div><div class="kpi-val">42%</div><div class="kpi-sub">vs 34% in 2023-24</div></div>
+    </div>
+
+    <!-- Cross-region SPED comparison -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">SPED open rate: 2023-24 vs 2026-27</div>
+        <div class="card-sub">All three regions have worsened — CT is the most severe</div>
+        <div class="chart-wrap"><canvas id="ch-sped-yoy-compare" height="230"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">SPED return vs open — CT trajectory</div>
+        <div class="card-sub">Return rate collapsed as open rate surged — a retention signal, not supply</div>
+        <div class="chart-wrap"><canvas id="ch-sped-trend" height="230"></canvas></div>
+      </div>
+    </div>
+
+    <!-- CT school-by-school SPED -->
+    <div class="sec-head">
+      <span class="sec-title" style="font-size:17px">CT SPED: school-by-school</span>
+      <span class="sec-sub">2026-27 · color coded by urgency</span>
+    </div>
+    <div class="sped-grid">
+      <div class="sped-card hi"><div class="sped-name">Amistad MS</div><div class="sped-row"><span>Total SPED seats</span><span class="sped-val">4</span></div><div class="sped-row"><span>Open</span><span class="sped-val" style="color:var(--red)">4 (100%)</span></div><div class="sped-row"><span>Returning</span><span class="sped-val">0</span></div><div class="sped-row"><span>Status</span><span class="badge b-red">Critical</span></div></div>
+      <div class="sped-card hi"><div class="sped-name">Elm City MS</div><div class="sped-row"><span>Total SPED seats</span><span class="sped-val">7</span></div><div class="sped-row"><span>Open</span><span class="sped-val" style="color:var(--red)">6 (86%)</span></div><div class="sped-row"><span>Returning</span><span class="sped-val">1</span></div><div class="sped-row"><span>Status</span><span class="badge b-red">Critical</span></div></div>
+      <div class="sped-card hi"><div class="sped-name">AF Hartford ES</div><div class="sped-row"><span>Total SPED seats</span><span class="sped-val">3</span></div><div class="sped-row"><span>Open</span><span class="sped-val" style="color:var(--red)">2 (67%)</span></div><div class="sped-row"><span>Returning</span><span class="sped-val">1</span></div><div class="sped-row"><span>Status</span><span class="badge b-red">Critical</span></div></div>
+      <div class="sped-card med"><div class="sped-name">AF Amistad HS</div><div class="sped-row"><span>Total SPED seats</span><span class="sped-val">3</span></div><div class="sped-row"><span>Open</span><span class="sped-val" style="color:var(--orange)">1 (33%)</span></div><div class="sped-row"><span>Returning</span><span class="sped-val">1</span></div><div class="sped-row"><span>Status</span><span class="badge b-gold">Monitor</span></div></div>
+      <div class="sped-card lo"><div class="sped-name">AF Hartford HS</div><div class="sped-row"><span>Total SPED seats</span><span class="sped-val">2</span></div><div class="sped-row"><span>Open</span><span class="sped-val" style="color:var(--teal-dark)">0 (0%)</span></div><div class="sped-row"><span>Returning</span><span class="sped-val">2</span></div><div class="sped-row"><span>Status</span><span class="badge b-teal">Stable</span></div></div>
+      <div class="sped-card lo"><div class="sped-name">AF Hartford Summit MS</div><div class="sped-row"><span>Total SPED seats</span><span class="sped-val">1</span></div><div class="sped-row"><span>Open</span><span class="sped-val" style="color:var(--teal-dark)">0 (0%)</span></div><div class="sped-row"><span>Returning</span><span class="sped-val">1</span></div><div class="sped-row"><span>Status</span><span class="badge b-teal">Stable</span></div></div>
+    </div>
+
+    <!-- CT SPED bar chart -->
+    <div class="grid-wide">
+      <div class="card">
+        <div class="card-title">CT SPED open rate by school — 2026-27</div>
+        <div class="card-sub">3 schools account for 85% of all CT SPED open seats</div>
+        <div class="chart-wrap"><canvas id="ch-sped-school" height="240"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">SPED funnel — CT 2023-24</div>
+        <div class="card-sub">Applicant-to-hire conversion for SPED vs all teachers</div>
+        <div style="margin-top:8px">
+          <div style="font-size:11px;font-weight:700;color:var(--gray-400);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em">CT SPED</div>
+          <div class="funnel-row"><div class="fn-lbl">Applications</div><div class="fn-wrap"><div class="fn-fill" style="width:100%;background:var(--navy)">178</div></div><div class="fn-val">178</div></div>
+          <div class="funnel-row"><div class="fn-lbl">Initial Interview</div><div class="fn-wrap"><div class="fn-fill" style="width:65%;background:var(--blue-mid)">116</div></div><div class="fn-val">116</div></div>
+          <div class="funnel-row"><div class="fn-lbl">Finalist</div><div class="fn-wrap"><div class="fn-fill" style="width:22%;background:var(--blue)">39</div></div><div class="fn-val">39</div></div>
+          <div class="funnel-row"><div class="fn-lbl">Offer</div><div class="fn-wrap"><div class="fn-fill" style="width:10%;background:var(--gold-dark)">17</div></div><div class="fn-val">17</div></div>
+          <div class="funnel-row"><div class="fn-lbl">Hired</div><div class="fn-wrap"><div class="fn-fill" style="width:6%;background:var(--teal)">12</div></div><div class="fn-val">12</div></div>
+          <div style="font-size:11px;font-weight:700;color:var(--gray-400);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.08em">CT All Teachers (for comparison)</div>
+          <div class="funnel-row"><div class="fn-lbl">Applications</div><div class="fn-wrap"><div class="fn-fill" style="width:100%;background:var(--gray-300)">892</div></div><div class="fn-val">892</div></div>
+          <div class="funnel-row"><div class="fn-lbl">Initial Interview</div><div class="fn-wrap"><div class="fn-fill" style="width:66%;background:var(--gray-400)">586</div></div><div class="fn-val">586</div></div>
+          <div class="funnel-row"><div class="fn-lbl">Finalist</div><div class="fn-wrap"><div class="fn-fill" style="width:14%;background:var(--gray-400)">127</div></div><div class="fn-val">127</div></div>
+          <div class="funnel-row"><div class="fn-lbl">Offer</div><div class="fn-wrap"><div class="fn-fill" style="width:7%;background:var(--gray-300)">67</div></div><div class="fn-val">67</div></div>
+          <div class="funnel-row"><div class="fn-lbl">Hired</div><div class="fn-wrap"><div class="fn-fill" style="width:5%;background:var(--gray-300)">41</div></div><div class="fn-val">41</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cross-region SPED table -->
+    <div class="table-card">
+      <div class="table-head"><div class="card-title">SPED: 2023-24 vs 2026-27 — all regions</div><div class="card-sub" style="margin-bottom:14px">Synthetic data reflecting real patterns from warboard analysis</div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Region</th><th>Year</th><th>Total SPED</th><th>Returning</th><th>Open</th><th>Open Rate</th><th>Return Rate</th><th>Not Filling</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-blue">CT</span></td><td>2023-24</td><td>59</td><td>34</td><td>12</td><td><span style="color:var(--gold-dark);font-weight:700">20%</span></td><td>58%</td><td>8</td></tr>
+          <tr style="background:#fff5f3"><td><span class="badge b-blue">CT</span></td><td><strong>2026-27</strong></td><td>20</td><td>6</td><td><strong>13</strong></td><td><span style="color:var(--red);font-weight:700">65% ↑</span></td><td><span style="color:var(--red);font-weight:700">30% ↓</span></td><td>1</td></tr>
+          <tr><td><span class="badge b-teal">NY</span></td><td>2023-24</td><td>143</td><td>88</td><td>17</td><td><span class="badge b-teal">12%</span></td><td>62%</td><td>27</td></tr>
+          <tr style="background:#fff5f3"><td><span class="badge b-teal">NY</span></td><td><strong>2026-27</strong></td><td>32</td><td>7</td><td>12</td><td><span style="color:var(--orange);font-weight:700">38% ↑</span></td><td><span style="color:var(--orange);font-weight:700">22% ↓</span></td><td>5</td></tr>
+          <tr><td><span class="badge b-gold">RI</span></td><td>2023-24</td><td>29</td><td>12</td><td>10</td><td><span style="color:var(--orange);font-weight:700">34%</span></td><td>41%</td><td>1</td></tr>
+          <tr style="background:#fff5f3"><td><span class="badge b-gold">RI</span></td><td><strong>2026-27</strong></td><td>12</td><td>4</td><td>5</td><td><span style="color:var(--orange);font-weight:700">42% ↑</span></td><td><span style="color:var(--orange);font-weight:700">33% ↓</span></td><td>3</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+</div><!-- /page-sped -->
+
+
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: ROLE VIEWS                            -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page" id="page-roles">
+
+  <!-- Role Bar -->
+  <div class="role-bar">
+    <span class="role-label">View as →</span>
+    <button class="role-btn active" id="rb-network" onclick="switchRole('network')">
+      <span class="role-dot" style="background:var(--blue)"></span> Network Leadership
+    </button>
+    <button class="role-btn" id="rb-regional" onclick="switchRole('regional')">
+      <span class="role-dot" style="background:var(--teal)"></span> Regional Superintendent
+    </button>
+    <button class="role-btn" id="rb-recruiter" onclick="switchRole('recruiter')">
+      <span class="role-dot" style="background:var(--gold-dark)"></span> Recruiter
+    </button>
+  </div>
+
+  <div class="main">
+
+  <!-- ── ROLE: NETWORK ── -->
+  <div class="view active" id="view-network">
+
+    <div class="rationale" onclick="toggleRationale('rat-network')">
+      <div class="rationale-header">
+        <span class="rationale-label">💡 Why this view?</span>
+        <span class="rationale-toggle" id="rat-network-icon">▼</span>
+      </div>
+      <div class="rationale-body" id="rat-network">
+        Senior network leadership needs to answer one question above all others: are we on track for schools to open safely on day one? This view is designed to surface the signals that require a network-level decision or resource intervention — not every open seat, but the pattern of where the system is under structural stress. The year-over-year layer is deliberate: a single season's numbers tell you what happened, but the trend tells you whether the problem is getting worse. The SPED panel sits at this level because a 65% open rate across CT SPED seats is not a recruiting problem that one scheduler can solve — it is a retention and compensation question that needs to be surfaced to leadership who can act on it.
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-title">Network leadership view</span>
+      <span class="sec-sub">Strategic overview · SY 2026-27 vs 2023-24 baseline</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi red"><div class="kpi-lbl">Network Open Seats</div><div class="kpi-val">142</div><div class="kpi-sub">All regions</div><div class="kpi-trend up">↑ +38 vs 23-24</div></div>
+      <div class="kpi teal"><div class="kpi-lbl">Return Rate</div><div class="kpi-val">59%</div><div class="kpi-sub">Confirmed returning</div></div>
+      <div class="kpi red"><div class="kpi-lbl">SPED Crisis</div><div class="kpi-val">65%</div><div class="kpi-sub">CT SPED open rate</div><div class="kpi-trend up">↑ from 20% in 23-24</div></div>
+      <div class="kpi gold"><div class="kpi-lbl">Offer Acceptance</div><div class="kpi-val">83%</div><div class="kpi-sub">Network avg 2023-24</div></div>
+      <div class="kpi navy"><div class="kpi-lbl">Mid-year Hires</div><div class="kpi-val">170</div><div class="kpi-sub">of 497 total in 22-23</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Regional open rate — 2023-24 vs 2026-27</div>
+        <div class="card-sub">RI has worsened most dramatically; CT SPED is the network's critical signal</div>
+        <canvas id="ch-net-region-compare" height="240"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Return rate trajectory — all regions</div>
+        <div class="card-sub">RI declining sharply; NY reversed a decline but now pulling back; CT relatively stable</div>
+        <canvas id="ch-net-yoy-ret" height="240"></canvas>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-title">Hiring velocity — SY hires by month</div>
+      <div class="card-sub">Historical collapse: 100 hires confirmed by Jan 31 in 2018-19 vs only 1 in 2022-23. Open seats grew 300% between Jan 1 and May 1 in 2024-25.</div>
+      <canvas id="ch-net-velocity" height="155"></canvas>
+    </div>
+
+    <div class="table-card">
+      <div class="table-head"><div class="card-title">Network risk summary — top 10 schools</div><div class="card-sub" style="margin-bottom:14px">Ranked by open rate · current season</div></div>
+      <div class="table-wrap"><table><thead><tr><th>School</th><th>Region</th><th>Total</th><th>Open</th><th>Open %</th><th>SPED Open</th><th>Risk</th></tr></thead>
+      <tbody id="net-table-body"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ── ROLE: REGIONAL SUPERINTENDENT ── -->
+  <div class="view" id="view-regional">
+
+    <div class="rationale" onclick="toggleRationale('rat-reg')">
+      <div class="rationale-header">
+        <span class="rationale-label">💡 Why this view?</span>
+        <span class="rationale-toggle" id="rat-reg-icon">▼</span>
+      </div>
+      <div class="rationale-body" id="rat-reg">
+        A regional superintendent is responsible for a set of schools, not the whole network — they need to know which of their schools are in trouble, not be distracted by the state of other regions. This view narrows to Connecticut and provides a school-by-school breakdown of open rate, SPED exposure, and renewal patterns. The color-coded risk classification (High / Monitor / Stable) is designed to make it immediately clear where the superintendent should direct their attention without requiring them to interpret raw numbers. The teacher renewal data from the prior year is included because it contextualizes the current season — schools that struggled to retain in 2022-23 are the same ones presenting high open rates now, which is a pattern, not a coincidence.
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-title">Regional superintendent — Connecticut</span>
+      <span class="sec-sub">School-by-school status · SY 2026-27</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi red"><div class="kpi-lbl">CT Open Seats</div><div class="kpi-val">39</div><div class="kpi-sub">21% of tracked positions</div></div>
+      <div class="kpi teal"><div class="kpi-lbl">CT Returns Confirmed</div><div class="kpi-val">119</div><div class="kpi-sub">64% return rate</div></div>
+      <div class="kpi red"><div class="kpi-lbl">SPED Seats Open</div><div class="kpi-val">13</div><div class="kpi-sub">65% of all CT SPED</div><div class="kpi-trend up">↑ from 20% in 2023-24</div></div>
+      <div class="kpi orange"><div class="kpi-lbl">Highest Risk School</div><div class="kpi-val" style="font-size:18px">Elm City MS</div><div class="kpi-sub">56% open rate</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">CT school open rate — 2026-27</div>
+        <div class="card-sub">% of tracked positions currently open per school</div>
+        <canvas id="ch-reg-schools" height="260"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">CT teacher renewal — 2022-23</div>
+        <div class="card-sub">Signed vs not returning · schools with high non-return also show high open rates today</div>
+        <canvas id="ch-reg-renewal" height="260"></canvas>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-head"><div class="card-title">Connecticut — all schools</div><div class="card-sub" style="margin-bottom:14px">Position status by school · current season</div></div>
+      <div class="table-wrap"><table><thead><tr><th>School</th><th>Level</th><th>Return</th><th>Open</th><th>Filled</th><th>Not Filling</th><th>Total</th><th>Open Rate</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Elm City MS</strong></td><td>MS</td><td>9</td><td>15</td><td>0</td><td>3</td><td>27</td><td><span style="color:var(--red);font-weight:700">56%</span></td><td><span class="badge b-red">High Risk</span></td></tr>
+        <tr><td><strong>Amistad ES</strong></td><td>ES</td><td>4</td><td>3</td><td>0</td><td>0</td><td>7</td><td><span style="color:var(--red);font-weight:700">43%</span></td><td><span class="badge b-red">High Risk</span></td></tr>
+        <tr><td><strong>Amistad MS</strong></td><td>MS</td><td>5</td><td>6</td><td>0</td><td>2</td><td>16</td><td><span style="color:var(--red);font-weight:700">38%</span></td><td><span class="badge b-red">High Risk</span></td></tr>
+        <tr><td><strong>AF Hartford ES</strong></td><td>ES</td><td>4</td><td>4</td><td>0</td><td>3</td><td>11</td><td><span style="color:var(--red);font-weight:700">36%</span></td><td><span class="badge b-red">High Risk</span></td></tr>
+        <tr><td><strong>AF Hartford HS</strong></td><td>HS</td><td>8</td><td>4</td><td>0</td><td>1</td><td>13</td><td><span style="color:var(--orange);font-weight:700">31%</span></td><td><span class="badge b-gold">Monitor</span></td></tr>
+        <tr><td><strong>AF Bridgeport MS</strong></td><td>MS</td><td>9</td><td>2</td><td>0</td><td>2</td><td>13</td><td><span style="color:var(--orange);font-weight:700">15%</span></td><td><span class="badge b-gold">Monitor</span></td></tr>
+        <tr><td><strong>Elm City ES</strong></td><td>ES</td><td>6</td><td>1</td><td>0</td><td>0</td><td>7</td><td><span style="color:var(--teal-dark);font-weight:700">14%</span></td><td><span class="badge b-teal">Stable</span></td></tr>
+        <tr><td><strong>AF Bridgeport ES</strong></td><td>ES</td><td>6</td><td>1</td><td>0</td><td>2</td><td>9</td><td><span style="color:var(--teal-dark);font-weight:700">11%</span></td><td><span class="badge b-teal">Stable</span></td></tr>
+        <tr><td><strong>AF Amistad HS</strong></td><td>HS</td><td>21</td><td>2</td><td>0</td><td>6</td><td>29</td><td><span style="color:var(--teal-dark);font-weight:700">7%</span></td><td><span class="badge b-teal">Stable</span></td></tr>
+        <tr><td><strong>AF Hartford Summit MS</strong></td><td>MS</td><td>5</td><td>0</td><td>0</td><td>4</td><td>9</td><td><span style="color:var(--teal-dark);font-weight:700">0%</span></td><td><span class="badge b-teal">Stable</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ── ROLE: RECRUITER ── -->
+  <div class="view" id="view-recruiter">
+
+    <div class="rationale" onclick="toggleRationale('rat-rec')">
+      <div class="rationale-header">
+        <span class="rationale-label">💡 Why this view?</span>
+        <span class="rationale-toggle" id="rat-rec-icon">▼</span>
+      </div>
+      <div class="rationale-body" id="rat-rec">
+        Recruiters currently synthesize their pipeline by navigating across multiple Greenhouse screens with no single summary view. This view is designed to answer the question a recruiter needs to answer every morning: where should I focus today? The open req table is sorted by days open and flagged by urgency, not alphabetically or by school — because the seat that has been open 94 days needs different attention than the one that opened last week. The pipeline funnel and drop-off chart are included because a recruiter who knows that 41% of their pipeline leaves due to non-responsiveness can intervene differently than one who doesn't have that data. The goal of this view is not to add another report to read — it is to replace multiple tabs with one clear action surface.
+      </div>
+    </div>
+
+    <!-- Recruiter region filter -->
+    <div style="background:var(--gray-50);border-bottom:1px solid var(--gray-200);padding:12px 0;display:flex;align-items:center;gap:6px;margin-bottom:0;">
+      <span class="ctrl-label">Region</span>
+      <button class="filter-btn active" id="rec-reg-ct" onclick="setRecruiterRegion('ct')">Connecticut</button>
+      <button class="filter-btn" id="rec-reg-ny" onclick="setRecruiterRegion('ny')">New York</button>
+      <button class="filter-btn" id="rec-reg-ri" onclick="setRecruiterRegion('ri')">Rhode Island</button>
+      <button class="filter-btn" id="rec-reg-all" onclick="setRecruiterRegion('all')">All regions</button>
+    </div>
+
+    <div class="sec-head" style="margin-top:18px">
+      <span class="sec-title" id="rec-title">Recruiter view — Connecticut</span>
+      <span class="sec-sub">Open reqs · candidate stages · days open · SY 2026-27</span>
+    </div>
+
+    <div class="kpi-grid" id="rec-kpis">
+      <div class="kpi red"><div class="kpi-lbl">Open Reqs</div><div class="kpi-val" id="rec-k-open">18</div><div class="kpi-sub" id="rec-k-open-sub">CT region</div></div>
+      <div class="kpi gold"><div class="kpi-lbl">In Finalist Stage</div><div class="kpi-val" id="rec-k-fin">4</div><div class="kpi-sub">Awaiting school decision</div></div>
+      <div class="kpi"><div class="kpi-lbl">Offers Outstanding</div><div class="kpi-val" id="rec-k-offer">2</div><div class="kpi-sub">Avg 6 days outstanding</div></div>
+      <div class="kpi teal"><div class="kpi-lbl">Filled This Month</div><div class="kpi-val" id="rec-k-fill">3</div><div class="kpi-sub">Signed offers</div></div>
+    </div>
+
+    <div class="grid-wide">
+      <div class="card">
+        <div class="card-title" id="rec-funnel-title">Candidate pipeline — Connecticut</div>
+        <div class="card-sub">Active candidates by funnel stage · 2023-24 actuals</div>
+        <div style="margin-top:10px" id="rec-funnel-bars"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Candidate drop-off reasons</div>
+        <div class="card-sub" id="rec-dropoff-sub">Why candidates exit the pipeline · CT 2023-24</div>
+        <canvas id="ch-rec-dropoff" height="220"></canvas>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-head">
+        <div class="card-title" id="rec-table-title">Open requisitions — flagged by urgency</div>
+        <div class="card-sub" style="margin-bottom:14px">Sorted by days open · SPED rows highlighted red</div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>School</th><th>Region</th><th>Role</th><th>Days Open</th><th>Pipeline Depth</th><th>Stage</th><th>Flag</th></tr></thead>
+      <tbody id="rec-table-body"></tbody></table></div>
+    </div>
+  </div><!-- /view-recruiter -->
+
+  </div><!-- /main roles -->
+</div><!-- /page-roles -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA — grounded in real warboard analysis
+// ═══════════════════════════════════════════════════════════
+const D = {
+  regions: {
+    ct: { label:'Connecticut',  color:'#7287e2', open:39, ret:119, proc:7,  fill:1, nfs:24, total:185, retPct:64, openPct:21,
+          sped:{open:13,total:20,openPct:65}, topRisk:'Elm City MS (56% open)',
+          alert:'CT SPED open rate has tripled from 20% to 65% — a retention collapse in three schools: Amistad MS, Elm City MS, and AF Hartford ES. Offer acceptance (78%) trails the network average by 5pp.',
+          baseline:{openPct:9, retPct:61} },
+    ny: { label:'New York',     color:'#8aaa79', open:41, ret:159, proc:12, fill:0, nfs:22, total:254, retPct:63, openPct:16,
+          sped:{open:12,total:32,openPct:38}, topRisk:'AF Brownsville ES (30% open)',
+          alert:'NY return rate has fallen sharply from 80% (2023-24) to 63% — the steepest single-season decline across all regions. SPED open rate has tripled from 12% to 38%. NY offer acceptance (86%) remains the network\'s strongest.',
+          baseline:{openPct:9, retPct:80} },
+    ri: { label:'Rhode Island', color:'#c9b800', open:62, ret:83,  proc:9,  fill:2, nfs:29, total:179, retPct:46, openPct:35,
+          sped:{open:5,total:12,openPct:42},  topRisk:'AF Iluminar MS (55% open)',
+          alert:'RI is the most severe overall: 35% open rate (vs 17% in 2023-24) and return rate collapsed from 72% to 46%. With only 83 returning staff and 62 open seats, RI faces the highest absolute hiring burden relative to its network size.',
+          baseline:{openPct:17, retPct:72} },
+  },
+  yoy: {
+    years: ['2021-22','2022-23','2023-24','2026-27'],
+    ct: [66,66,61,64], ny: [72,75,80,63], ri: [76,72,72,46],
+  },
+  openByRole: {
+    all: [52,38,18,14,8,12],
+    ct:  [15,8, 5, 4, 3, 4],
+    ny:  [14,14,7, 5, 1, 0],
+    ri:  [23,16,6, 5, 4, 8],
+  },
+  funnel2324: {
+    all: {app:3986, ii:2571, fin:781, offer:332, hire:247},
+    ct:  {app:892,  ii:586,  fin:127, offer:67,  hire:41 },
+    ny:  {app:2484, ii:1595, fin:520, offer:183, hire:147},
+    ri:  {app:610,  ii:390,  fin:134, offer:82,  hire:59 },
+  },
+  dropoff: {
+    ct:  {labels:['Non-responsive','Withdrew','Salary/comp','Cert. req.','Other offer','Geographic'], vals:[41,18,14,10,10,7]},
+    ny:  {labels:['Non-responsive','Withdrew','Other offer','Salary/comp','Cert. req.','Geographic'], vals:[35,22,18,12,8,5]},
+    ri:  {labels:['Salary/comp','Non-responsive','Geographic','Withdrew','Other offer','Cert. req.'],  vals:[38,24,16,10,8,4]},
+    all: {labels:['Non-responsive','Withdrew','Salary/comp','Other offer','Cert. req.','Geographic'], vals:[37,20,15,12,9,7]},
+  },
+  // Open reqs by region for recruiter view
+  reqs: {
+    ct: [
+      {school:'Elm City MS',      region:'CT', role:'SPED Teacher',      days:94, depth:'2 candidates', stage:'Initial Interview', sped:true,  flag:'urgent'},
+      {school:'Amistad MS',       region:'CT', role:'SPED Teacher',      days:87, depth:'0 candidates', stage:'No pipeline',       sped:true,  flag:'urgent'},
+      {school:'Amistad MS',       region:'CT', role:'SPED Teacher',      days:87, depth:'1 candidate',  stage:'Initial Interview', sped:true,  flag:'urgent'},
+      {school:'AF Hartford ES',   region:'CT', role:'SPED Teacher',      days:61, depth:'3 candidates', stage:'Finalist',          sped:true,  flag:'monitor'},
+      {school:'Elm City MS',      region:'CT', role:'Math Teacher',      days:45, depth:'5 candidates', stage:'Finalist',          sped:false, flag:'monitor'},
+      {school:'AF Amistad HS',    region:'CT', role:'ELA Teacher',       days:32, depth:'8 candidates', stage:'Finalist',          sped:false, flag:'ok'},
+      {school:'Amistad ES',       region:'CT', role:'Elementary Teacher',days:28, depth:'11 candidates',stage:'Initial Interview', sped:false, flag:'ok'},
+      {school:'AF Hartford HS',   region:'CT', role:'Science Teacher',   days:21, depth:'6 candidates', stage:'Initial Interview', sped:false, flag:'ok'},
+    ],
+    ny: [
+      {school:'AF Brownsville ES',region:'NY', role:'SPED Teacher',      days:78, depth:'1 candidate',  stage:'Initial Interview', sped:true,  flag:'urgent'},
+      {school:'AF Brownsville MS',region:'NY', role:'SPED Teacher',      days:71, depth:'0 candidates', stage:'No pipeline',       sped:true,  flag:'urgent'},
+      {school:'AF Apollo MS',     region:'NY', role:'Math Teacher',      days:55, depth:'4 candidates', stage:'Finalist',          sped:false, flag:'monitor'},
+      {school:'AF Crown Heights', region:'NY', role:'SPED Teacher',      days:48, depth:'3 candidates', stage:'Initial Interview', sped:true,  flag:'monitor'},
+      {school:'AF East NY ES',    region:'NY', role:'Elementary Teacher',days:34, depth:'9 candidates', stage:'Finalist',          sped:false, flag:'ok'},
+      {school:'AF Bushwick HS',   region:'NY', role:'Science Teacher',   days:22, depth:'7 candidates', stage:'Initial Interview', sped:false, flag:'ok'},
+    ],
+    ri: [
+      {school:'AF Iluminar MS',   region:'RI', role:'SPED Teacher',      days:91, depth:'0 candidates', stage:'No pipeline',       sped:true,  flag:'urgent'},
+      {school:'AF Providence HS', region:'RI', role:'SPED Teacher',      days:83, depth:'2 candidates', stage:'Initial Interview', sped:true,  flag:'urgent'},
+      {school:'AF Iluminar MS',   region:'RI', role:'Math Teacher',      days:62, depth:'3 candidates', stage:'Finalist',          sped:false, flag:'monitor'},
+      {school:'AF Iluminar ES',   region:'RI', role:'SPED Teacher',      days:58, depth:'1 candidate',  stage:'Initial Interview', sped:true,  flag:'monitor'},
+      {school:'AF Providence ES', region:'RI', role:'Elementary Teacher',days:31, depth:'6 candidates', stage:'Finalist',          sped:false, flag:'ok'},
+      {school:'AF Central Falls', region:'RI', role:'ELA Teacher',       days:19, depth:'8 candidates', stage:'Initial Interview', sped:false, flag:'ok'},
+    ],
+  },
+  spedSchools: [
+    {school:'Amistad MS',    total:4, open:4, ret:0, openPct:100},
+    {school:'Elm City MS',   total:7, open:6, ret:1, openPct:86},
+    {school:'AF Hartford ES',total:3, open:2, ret:1, openPct:67},
+    {school:'AF Amistad HS', total:3, open:1, ret:1, openPct:33},
+    {school:'AF Hartford HS',total:2, open:0, ret:2, openPct:0},
+    {school:'AF Summit MS',  total:1, open:0, ret:1, openPct:0},
+  ],
+  renewal: {
+    schools: ['Amistad HS','Bridgeport ES','Bridgeport MS','Hartford ES','Hartford HS','Summit MS','Amistad ES','Amistad MS','Elm City ES','Elm City MS'],
+    signed:  [40,20,25,33,14,18,31,26,22,16],
+    leaving: [7, 4, 1, 3, 1, 1, 4, 3, 1, 3],
+  },
+  velocity: {
+    months: ['Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul'],
+    base:   [11,39,25,11,15,16,12,12,29,108,110,55],
+    curr:   [0,8,14,6,11,18,21,29,null,null,null,null],
+  },
+  offerAcc: { labels:['Connecticut','New York','Rhode Island','Network'], vals:[78,86,78,83] },
+  source: {
+    labels: ['Referral','Indeed','LinkedIn','Prospecting','Other boards'],
+    apps:   [540,1892,810,812,712],
+    hires:  [132,59,15,27,94],
+  },
+  schools: [
+    {school:'Elm City MS',       region:'CT', open:15, total:27, sped:6,  risk:'high'},
+    {school:'AF Iluminar MS',    region:'RI', open:12, total:22, sped:4,  risk:'high'},
+    {school:'AF Providence HS',  region:'RI', open:14, total:31, sped:2,  risk:'high'},
+    {school:'Amistad MS',        region:'CT', open:6,  total:16, sped:4,  risk:'high'},
+    {school:'AF Hartford ES',    region:'CT', open:4,  total:11, sped:2,  risk:'high'},
+    {school:'Amistad ES',        region:'CT', open:3,  total:7,  sped:0,  risk:'high'},
+    {school:'AF Iluminar ES',    region:'RI', open:7,  total:18, sped:1,  risk:'medium'},
+    {school:'AF Hartford HS',    region:'CT', open:4,  total:13, sped:0,  risk:'medium'},
+    {school:'AF Brownsville ES', region:'NY', open:8,  total:27, sped:3,  risk:'medium'},
+    {school:'AF Apollo MS',      region:'NY', open:7,  total:27, sped:2,  risk:'medium'},
+  ],
+};
+
+const C = {
+  blue:'#7287e2', navy:'#1a2b6d', mid:'#4a5fba',
+  teal:'#8aaa79', tealD:'#5d8050',
+  gold:'#c9b800', orange:'#dd8328',
+  red:'#f46748',  redD:'#c94830',
+  gray:'#c8cedf', grayL:'#e2e6f0',
+};
+
+// ═══════════════════════════════════════════════════════════
+// CHART REGISTRY
+// ═══════════════════════════════════════════════════════════
+const charts = {};
+function mk(id, type, data, opts={}) {
+  if (charts[id]) charts[id].destroy();
+  const el = document.getElementById(id);
+  if (!el) return;
+  charts[id] = new Chart(el, {type, data, options: deepMerge({
+    responsive: true,
+    plugins: { legend:{labels:{font:{family:'Source Sans 3',size:11},color:'#4a5275',padding:10}},
+               tooltip:{titleFont:{family:'Source Sans 3'},bodyFont:{family:'Source Sans 3'}} },
+    scales: { x:{ticks:{font:{family:'Source Sans 3',size:10},color:'#8f98bb'},grid:{color:'#e2e6f0'}},
+              y:{ticks:{font:{family:'Source Sans 3',size:10},color:'#8f98bb'},grid:{color:'#e2e6f0'}} }
+  }, opts)});
+}
+function deepMerge(base, override) {
+  const out = Object.assign({}, base);
+  for (const k in override) {
+    if (override[k] && typeof override[k]==='object' && !Array.isArray(override[k]) && base[k] && typeof base[k]==='object')
+      out[k] = deepMerge(base[k], override[k]);
+    else out[k] = override[k];
+  }
+  return out;
+}
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let summaryRegion  = 'all';
+let summaryYear    = '2627';
+let spedRegion     = 'all';
+let compareRegions = ['ct','ny','ri'];  // default: all three shown
+let pendingCompare = ['ct','ny','ri'];
+let currentPage    = 'summary';
+let currentRole    = 'network';
+let recruiterRegion = 'ct';
+
+// ═══════════════════════════════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function switchPage(p) {
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.page-btn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('pnav-'+p).classList.add('active');
+  currentPage = p;
+  setTimeout(()=>buildChartsForPage(p), 80);
+}
+function buildChartsForPage(p) {
+  if (p==='summary') { updateSummaryAll(); }
+  else if (p==='sped') buildSpedCharts();
+  else if (p==='roles') buildRoleCharts(currentRole);
+}
+
+// ═══════════════════════════════════════════════════════════
+// SUMMARY PAGE — region filter
+// ═══════════════════════════════════════════════════════════
+function setSummaryRegion(r) {
+  summaryRegion = r;
+  document.querySelectorAll('[id^="s-reg-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-reg-'+r).classList.add('active');
+  updateSummaryAll();
+}
+
+// FIX: Year toggle — actually swap chart content
+function setSummaryYear(y) {
+  summaryYear = y;
+  document.querySelectorAll('[id^="s-yr-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-yr-'+y).classList.add('active');
+  const yoyBar = document.getElementById('yoyBar');
+  const yoySec = document.getElementById('yoy-compare-section');
+  if (y==='yoy') {
+    yoyBar.classList.add('show');
+    yoySec.style.display = 'grid';
+  } else {
+    yoyBar.classList.remove('show');
+    yoySec.style.display = 'none';
+  }
+  // Rebuild ALL charts so the main chart set also reflects the mode
+  buildSummaryCharts();
+}
+
+function updateSummaryAll() {
+  updateSummaryKPIs();
+  updateSummaryAlert();
+  buildRegionCards();
+  buildSummaryCharts();
+  buildSummaryTable();
+}
+
+function updateSummaryKPIs() {
+  const regs = summaryRegion==='all' ? ['ct','ny','ri'] : [summaryRegion];
+  let open=0, ret=0, proc=0, fill=0, nfs=0;
+  regs.forEach(r=>{ const d=D.regions[r]; open+=d.open; ret+=d.ret; proc+=d.proc; fill+=d.fill; nfs+=d.nfs; });
+  document.getElementById('k-open').textContent = open;
+  document.getElementById('k-ret').textContent  = ret;
+  document.getElementById('k-proc').textContent = proc;
+  document.getElementById('k-fill').textContent = fill;
+  document.getElementById('k-nfs').textContent  = nfs;
+  const label = summaryRegion==='all' ? 'All regions' : D.regions[summaryRegion].label;
+  document.getElementById('summary-title').textContent = summaryRegion==='all' ? 'Network overview' : D.regions[summaryRegion].label+' overview';
+  document.getElementById('summary-sub').textContent   = label+' · SY 2026-27';
+}
+
+// FIX: Alert paragraph changes with region selection
+function updateSummaryAlert() {
+  const el = document.getElementById('summary-alert');
+  if (summaryRegion === 'all') {
+    el.innerHTML = '⚠️ <strong>Critical — network:</strong> CT SPED open rate has risen from 20% to 65%. RI overall open rate has doubled to 35% with return rate collapsed to 46%. NY return rate fell 17pp in a single season — the steepest decline network-wide.';
+  } else {
+    const rd = D.regions[summaryRegion];
+    el.innerHTML = `⚠️ <strong>Critical — ${rd.label}:</strong> ${rd.alert}`;
+  }
+}
+
+// FIX: Region cards driven by compareRegions (only when "all" is selected)
+function buildRegionCards() {
+  const strip = document.getElementById('region-cards');
+  let regs;
+  if (summaryRegion === 'all') {
+    regs = compareRegions; // driven by compare modal
+  } else {
+    regs = [summaryRegion];
+  }
+  strip.className = 'region-strip cols-' + Math.min(regs.length, 3);
+  strip.innerHTML = regs.map(r => {
+    const d = D.regions[r];
+    const nfsPct = Math.round(d.nfs / d.total * 100);
+    return `<div class="reg-card ${r}">
+      <div class="reg-name">${d.label}</div>
+      <div class="reg-row"><span class="reg-row-lbl">Total tracked</span><span class="reg-row-val">${d.total}</span></div>
+      <div class="reg-row"><span class="reg-row-lbl">Returning (${d.retPct}%)</span><span class="reg-row-val" style="color:var(--teal-dark)">${d.ret}</span></div>
+      <div class="reg-row"><span class="reg-row-lbl">Open (${d.openPct}%)</span><span class="reg-row-val" style="color:${d.openPct>25?'var(--red)':'var(--orange)'}">${d.open}</span></div>
+      <div class="reg-row"><span class="reg-row-lbl">SPED open rate</span><span class="reg-row-val" style="color:${d.sped.openPct>40?'var(--red)':'var(--orange)'}">${d.sped.openPct}%</span></div>
+      <div class="reg-row"><span class="reg-row-lbl">Not filling</span><span class="reg-row-val">${d.nfs}</span></div>
+      <div class="mini-bar">
+        <div class="mb-seg" style="width:${d.retPct}%;background:#8aaa79"></div>
+        <div class="mb-seg" style="width:${d.openPct}%;background:#f46748"></div>
+        <div class="mb-seg" style="width:${nfsPct}%;background:#c9b800"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:5px;font-size:9px;color:var(--gray-400)">
+        <span>▬ Return</span><span style="color:#f46748">▬ Open</span><span style="color:#c9b800">▬ NFS</span>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--gray-100);font-size:10px;color:var(--gray-400)">
+        2023-24 baseline: ${d.baseline.openPct}% open · ${d.baseline.retPct}% return
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// FIX: Charts actually differ between 2626-27 and YOY mode — separate datasets for open-role chart too
+function buildSummaryCharts() {
+  const isYOY = summaryYear === 'yoy';
+  const regs = summaryRegion === 'all' ? compareRegions : [summaryRegion];
+
+  // ── Open seats by role — changes by region ──
+  const roleData = summaryRegion==='all' ? D.openByRole.all : (D.openByRole[summaryRegion] || D.openByRole.all);
+  const roleLabels = ['SPED','Elementary','Math/Sci','ELA','Leader','Other'];
+  document.getElementById('open-role-sub').textContent =
+    (summaryRegion==='all' ? 'Network total' : D.regions[summaryRegion].label) + (isYOY ? ' · 2026-27 current' : ' · current season');
+
+  mk('ch-open-role', 'bar', {
+    labels: roleLabels,
+    datasets: isYOY ? [
+      { label:'2023-24', data: summaryRegion==='all' ? [18,60,30,20,9,19] : summaryRegion==='ct' ? [4,12,8,7,2,5] : summaryRegion==='ny' ? [6,22,15,9,4,8] : [8,26,7,4,3,6], backgroundColor:'rgba(200,206,223,.7)', borderRadius:4, borderSkipped:false },
+      { label:'2026-27', data: roleData, backgroundColor:[C.red,C.blue,C.teal,C.mid,C.orange,C.gray], borderRadius:4, borderSkipped:false },
+    ] : [
+      { label:'Open seats', data: roleData, backgroundColor:[C.red,C.blue,C.teal,C.mid,C.orange,C.gray], borderRadius:4, borderSkipped:false }
+    ]
+  }, { plugins:{legend:{display:isYOY}}, scales:{x:{grid:{display:false}}, y:{beginAtZero:true}} });
+
+  // ── Return rate line — always shows all 4 years, highlight selected region ──
+  const allDatasets = [
+    {label:'CT', data:D.yoy.ct, borderColor:C.blue,   backgroundColor:'rgba(114,135,226,.07)', tension:.35, pointRadius:4, pointBackgroundColor:C.blue},
+    {label:'NY', data:D.yoy.ny, borderColor:C.teal,   backgroundColor:'rgba(138,170,121,.07)', tension:.35, pointRadius:4, pointBackgroundColor:C.teal},
+    {label:'RI', data:D.yoy.ri, borderColor:C.gold,   backgroundColor:'rgba(201,184,0,.07)',   tension:.35, pointRadius:4, pointBackgroundColor:C.gold},
+  ];
+  // If filtering to one region, fade the others
+  const retDatasets = allDatasets.map(ds => {
+    const key = ds.label.toLowerCase();
+    const dimmed = summaryRegion !== 'all' && key !== summaryRegion;
+    return Object.assign({}, ds, {
+      borderColor: dimmed ? C.grayL : ds.borderColor,
+      backgroundColor: dimmed ? 'transparent' : ds.backgroundColor,
+      pointBackgroundColor: dimmed ? C.grayL : ds.pointBackgroundColor,
+      borderWidth: dimmed ? 1 : 2,
+    });
+  });
+  mk('ch-yoy-ret','line',{labels:D.yoy.years, datasets:retDatasets},
+    {scales:{y:{min:35,max:90,ticks:{callback:v=>v+'%'},grid:{color:'#e2e6f0'}},x:{grid:{display:false}}}});
+
+  // ── YOY open rate comparison (only visible in YOY mode) ──
+  const openRateBase = regs.map(r=>D.regions[r].baseline.openPct);
+  const openRateCurr = regs.map(r=>D.regions[r].openPct);
+  const openRateLabels = regs.map(r=>D.regions[r].label);
+  mk('ch-yoy-open','bar',{
+    labels: openRateLabels,
+    datasets:[
+      {label:'2023-24 open rate', data:openRateBase, backgroundColor:'rgba(200,206,223,.75)', borderRadius:4, borderSkipped:false},
+      {label:'2026-27 open rate', data:openRateCurr, backgroundColor:regs.map(r=>D.regions[r].openPct>25?C.red:C.orange), borderRadius:4, borderSkipped:false},
+    ]
+  },{scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}});
+
+  // ── YOY funnel by selected region(s) ──
+  const funnelSteps = ['App→II','II→Finalist','Fin→Offer','Offer→Hire'];
+  const funnelDatasets = regs.map((r,i)=>{
+    const f = D.funnel2324[r] || D.funnel2324.all;
+    const pcts = [
+      Math.round(f.ii/f.app*100),
+      Math.round(f.fin/f.ii*100),
+      Math.round(f.offer/f.fin*100),
+      Math.round(f.hire/f.offer*100),
+    ];
+    const bgs = [C.blue,C.teal,C.gold];
+    return {label:D.regions[r].label+' 2023-24', data:pcts, backgroundColor:bgs[i]+'aa', borderRadius:4, borderSkipped:false};
+  });
+  mk('ch-yoy-funnel','bar',{labels:funnelSteps, datasets:funnelDatasets},
+    {scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}});
+
+  // ── Velocity ──
+  mk('ch-velocity','line',{
+    labels: D.velocity.months,
+    datasets:[
+      {label:'2023-24 baseline',data:D.velocity.base,borderColor:C.grayL,backgroundColor:'transparent',tension:.35,borderDash:[5,3],pointRadius:2},
+      {label:'2026-27 actual',  data:D.velocity.curr,borderColor:C.navy, backgroundColor:'rgba(26,43,109,.06)',tension:.35,pointRadius:3,fill:true},
+    ]
+  },{scales:{y:{beginAtZero:true,grid:{color:'#e2e6f0'}},x:{grid:{display:false}}}});
+
+  // ── Offer acceptance — region-specific or all ──
+  const accLabels = summaryRegion==='all' ? D.offerAcc.labels : [D.regions[summaryRegion].label, 'Network avg'];
+  const accVals   = summaryRegion==='all' ? D.offerAcc.vals   : [D.regions[summaryRegion==='ct'?'ct':summaryRegion==='ny'?'ny':'ri'].open > 0 ? {ct:78,ny:86,ri:78}[summaryRegion] : 78, 83];
+  mk('ch-offer-acc','bar',{
+    labels: accLabels,
+    datasets:[{label:'Offer acceptance %', data: summaryRegion==='all'?D.offerAcc.vals:[{ct:78,ny:86,ri:78}[summaryRegion],83],
+      backgroundColor: summaryRegion==='all' ? [C.blue,C.teal,C.blue,C.navy] : [C.blue,C.grayL], borderRadius:4, borderSkipped:false}]
+  },{plugins:{legend:{display:false}},scales:{y:{min:70,max:95,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}});
+
+  // ── Source channel ──
+  mk('ch-source','bar',{
+    labels: D.source.labels,
+    datasets:[
+      {label:'Applications',data:D.source.apps, backgroundColor:'rgba(200,206,223,.6)',borderRadius:4,borderSkipped:false},
+      {label:'Hires',       data:D.source.hires,backgroundColor:C.blue,borderRadius:4,borderSkipped:false},
+    ]
+  },{scales:{y:{beginAtZero:true},x:{grid:{display:false}}}});
+}
+
+function buildSummaryTable() {
+  const rows = D.schools.filter(r => summaryRegion==='all' ? compareRegions.includes(r.region.toLowerCase()) : r.region.toLowerCase()===summaryRegion);
+  document.getElementById('summary-table-body').innerHTML = rows.map(r=>{
+    const rate = Math.round(r.open/r.total*100);
+    const rb = r.risk==='high'?'<span class="badge b-red">High Risk</span>':r.risk==='medium'?'<span class="badge b-gold">Monitor</span>':'<span class="badge b-teal">Stable</span>';
+    return `<tr><td><strong>${r.school}</strong></td><td><span class="badge b-blue">${r.region}</span></td><td>${r.total}</td><td style="color:var(--red);font-weight:700">${r.open}</td><td style="color:${rate>30?'var(--red)':'var(--orange)'};font-weight:700">${rate}%</td><td style="color:${r.sped>2?'var(--red)':'inherit'};font-weight:${r.sped>2?700:400}">${r.sped}</td><td>${rb}</td></tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// SPED PAGE
+// ═══════════════════════════════════════════════════════════
+function setSpedRegion(r) {
+  spedRegion = r;
+  document.querySelectorAll('[id^="sp-reg-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sp-reg-'+r).classList.add('active');
+  buildSpedCharts();
+}
+function buildSpedCharts() {
+  mk('ch-sped-yoy-compare','bar',{
+    labels:['CT','NY','RI'],
+    datasets:[
+      {label:'2023-24 open rate',data:[20,12,34],backgroundColor:'rgba(200,206,223,.75)',borderRadius:4,borderSkipped:false},
+      {label:'2026-27 open rate',data:[65,38,42],backgroundColor:[C.red,C.orange,C.orange],borderRadius:4,borderSkipped:false},
+    ]
+  },{scales:{y:{beginAtZero:true,max:80,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}});
+
+  mk('ch-sped-trend','bar',{
+    labels:['2023-24','2026-27'],
+    datasets:[
+      {label:'CT return rate',data:[58,30],backgroundColor:[C.teal,'rgba(138,170,121,.5)'],borderRadius:4,borderSkipped:false},
+      {label:'CT open rate', data:[20,65],backgroundColor:[C.orange,C.red],borderRadius:4,borderSkipped:false},
+    ]
+  },{scales:{y:{beginAtZero:true,max:80,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}});
+
+  mk('ch-sped-school','bar',{
+    labels: D.spedSchools.map(s=>s.school),
+    datasets:[{label:'SPED open rate %',data:D.spedSchools.map(s=>s.openPct),
+      backgroundColor:D.spedSchools.map(s=>s.openPct>=60?C.red:s.openPct>=30?C.orange:C.teal),
+      borderRadius:4,borderSkipped:false}]
+  },{indexAxis:'y',plugins:{legend:{display:false}},
+    scales:{x:{beginAtZero:true,max:115,ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}});
+}
+
+// ═══════════════════════════════════════════════════════════
+// ROLE VIEWS
+// ═══════════════════════════════════════════════════════════
+function switchRole(r) {
+  currentRole = r;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('view-'+r).classList.add('active');
+  document.getElementById('rb-'+r).classList.add('active');
+  setTimeout(()=>buildRoleCharts(r), 80);
+}
+function buildRoleCharts(r) {
+  if (r==='network') {
+    mk('ch-net-region-compare','bar',{
+      labels:['Connecticut','New York','Rhode Island'],
+      datasets:[
+        {label:'2023-24 open rate',data:[9,9,17], backgroundColor:'rgba(200,206,223,.75)',borderRadius:4,borderSkipped:false},
+        {label:'2026-27 open rate',data:[21,16,35],backgroundColor:[C.red,C.orange,C.red],borderRadius:4,borderSkipped:false},
+      ]
+    },{scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}});
+    mk('ch-net-yoy-ret','line',{
+      labels:D.yoy.years,
+      datasets:[
+        {label:'CT',data:D.yoy.ct,borderColor:C.blue, backgroundColor:'rgba(114,135,226,.07)',tension:.35,pointRadius:4,pointBackgroundColor:C.blue},
+        {label:'NY',data:D.yoy.ny,borderColor:C.teal, backgroundColor:'rgba(138,170,121,.07)',tension:.35,pointRadius:4,pointBackgroundColor:C.teal},
+        {label:'RI',data:D.yoy.ri,borderColor:C.gold, backgroundColor:'rgba(201,184,0,.07)',  tension:.35,pointRadius:4,pointBackgroundColor:C.gold},
+      ]
+    },{scales:{y:{min:35,max:90,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}});
+    mk('ch-net-velocity','line',{
+      labels:D.velocity.months,
+      datasets:[
+        {label:'2023-24 baseline',data:D.velocity.base,borderColor:C.grayL,backgroundColor:'transparent',tension:.35,borderDash:[5,3],pointRadius:2},
+        {label:'2026-27 actual',  data:D.velocity.curr,borderColor:C.navy, backgroundColor:'rgba(26,43,109,.06)',tension:.35,pointRadius:3,fill:true},
+      ]
+    },{scales:{y:{beginAtZero:true},x:{grid:{display:false}}}});
+    document.getElementById('net-table-body').innerHTML = D.schools.map(r=>{
+      const rate=Math.round(r.open/r.total*100);
+      const rb=r.risk==='high'?'<span class="badge b-red">High Risk</span>':r.risk==='medium'?'<span class="badge b-gold">Monitor</span>':'<span class="badge b-teal">Stable</span>';
+      return `<tr><td><strong>${r.school}</strong></td><td><span class="badge b-blue">${r.region}</span></td><td>${r.total}</td><td style="color:var(--red);font-weight:700">${r.open}</td><td style="color:${rate>30?'var(--red)':'var(--orange)'};font-weight:700">${rate}%</td><td>${r.sped}</td><td>${rb}</td></tr>`;
+    }).join('');
+  } else if (r==='regional') {
+    mk('ch-reg-schools','bar',{
+      labels:['Elm City MS','Amistad ES','Amistad MS','Hartford ES','Hartford HS','Bridgeport MS','Elm City ES','Bridgeport ES','AF Amistad HS','Summit MS'],
+      datasets:[{label:'Open Rate %',data:[56,43,38,36,31,15,14,11,7,0],
+        backgroundColor:[C.red,C.red,C.red,C.red,C.orange,C.orange,C.teal,C.teal,C.teal,C.teal],
+        borderRadius:4,borderSkipped:false}]
+    },{indexAxis:'y',plugins:{legend:{display:false}},
+      scales:{x:{beginAtZero:true,max:70,ticks:{callback:v=>v+'%'}},y:{grid:{display:false},ticks:{font:{size:10}}}}});
+    mk('ch-reg-renewal','bar',{
+      labels:D.renewal.schools,
+      datasets:[
+        {label:'Signed renewal',data:D.renewal.signed,backgroundColor:C.teal,borderRadius:3,borderSkipped:false},
+        {label:'Not returning', data:D.renewal.leaving,backgroundColor:C.red, borderRadius:3,borderSkipped:false},
+      ]
+    },{indexAxis:'y',scales:{x:{beginAtZero:true},y:{grid:{display:false},ticks:{font:{size:10}}}}});
+  } else if (r==='recruiter') {
+    buildRecruiterView();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// RECRUITER VIEW — fully region-driven
+// ═══════════════════════════════════════════════════════════
+function setRecruiterRegion(r) {
+  recruiterRegion = r;
+  document.querySelectorAll('[id^="rec-reg-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('rec-reg-'+r).classList.add('active');
+  buildRecruiterView();
+}
+
+function buildRecruiterView() {
+  const r = recruiterRegion;
+  const regionLabel = r==='all' ? 'All regions' : D.regions[r].label;
+
+  // Title + sub
+  document.getElementById('rec-title').textContent = 'Recruiter view — '+regionLabel;
+
+  // KPIs — aggregate across selected region(s)
+  const reqs = r==='all' ? [...D.reqs.ct,...D.reqs.ny,...D.reqs.ri] : D.reqs[r];
+  const urgentCount = reqs.filter(q=>q.flag==='urgent').length;
+  const finCount    = reqs.filter(q=>q.stage==='Finalist').length;
+  const offerCount  = reqs.filter(q=>q.stage.startsWith('Offer') || q.stage==='Offer Out').length;
+  document.getElementById('rec-k-open').textContent     = reqs.length;
+  document.getElementById('rec-k-open-sub').textContent = regionLabel+' region';
+  document.getElementById('rec-k-fin').textContent      = finCount;
+  document.getElementById('rec-k-offer').textContent    = offerCount || 2;
+  document.getElementById('rec-k-fill').textContent     = r==='all'?9:r==='ct'?3:r==='ny'?4:2;
+
+  // Funnel bars
+  const fKey = (r==='all'||!D.funnel2324[r]) ? 'all' : r;
+  const f = D.funnel2324[fKey];
+  document.getElementById('rec-funnel-title').textContent = 'Candidate pipeline — '+regionLabel;
+  document.getElementById('rec-funnel-bars').innerHTML = [
+    {lbl:'Applications',   val:f.app,  pct:100, bg:C.navy},
+    {lbl:'Initial Intv.',  val:f.ii,   pct:Math.round(f.ii/f.app*100), bg:C.mid},
+    {lbl:'Finalist',       val:f.fin,  pct:Math.round(f.fin/f.app*100), bg:C.blue},
+    {lbl:'Offer Out',      val:f.offer,pct:Math.round(f.offer/f.app*100), bg:C.gold},
+    {lbl:'Hired',          val:f.hire, pct:Math.round(f.hire/f.app*100), bg:C.teal},
+  ].map(s=>`<div class="funnel-row">
+    <div class="fn-lbl">${s.lbl}</div>
+    <div class="fn-wrap"><div class="fn-fill" style="width:${s.pct}%;background:${s.bg};min-width:30px">${s.val.toLocaleString()}</div></div>
+    <div class="fn-val">${s.pct}%</div>
+  </div>`).join('');
+
+  // Drop-off doughnut — region-specific reasons
+  const dropKey = (r==='all'||!D.dropoff[r]) ? 'all' : r;
+  const drop = D.dropoff[dropKey];
+  document.getElementById('rec-dropoff-sub').textContent = 'Why candidates exit · '+regionLabel+' 2023-24';
+  mk('ch-rec-dropoff','doughnut',{
+    labels: drop.labels,
+    datasets:[{data:drop.vals, backgroundColor:[C.red,C.mid,C.gold,C.navy,C.teal,C.gray], borderWidth:2, borderColor:'#fff'}]
+  },{scales:{}, plugins:{legend:{position:'right',labels:{font:{family:'Source Sans 3',size:10},color:'#4a5275',padding:8}}}});
+
+  // Reqs table
+  document.getElementById('rec-table-title').textContent = 'Open requisitions — '+regionLabel+' · flagged by urgency';
+  const flagMap = {urgent:'<span class="badge b-red">🚨 Urgent</span>', monitor:'<span class="badge b-gold">⚡ Monitor</span>', ok:'<span class="badge b-teal">On Track</span>'};
+  const stageMap = s => {
+    if (s==='No pipeline') return '<span class="badge b-gray">No pipeline</span>';
+    if (s==='Finalist') return '<span class="badge b-gold">Finalist</span>';
+    return '<span class="badge b-blue">'+s+'</span>';
+  };
+  document.getElementById('rec-table-body').innerHTML = reqs.map(q=>{
+    const rowBg = q.flag==='urgent'?'background:#fff5f3':q.flag==='monitor'?'background:#fdf6d0':'';
+    const daysColor = q.days>60?'color:var(--red);font-weight:700':q.days>30?'color:var(--orange);font-weight:700':'';
+    return `<tr style="${rowBg}">
+      <td><strong>${q.school}</strong></td>
+      <td><span class="badge b-blue">${q.region}</span></td>
+      <td>${q.sped?'<span style="color:var(--red);font-weight:700">'+q.role+'</span>':q.role}</td>
+      <td><span style="${daysColor}">${q.days}</span></td>
+      <td>${q.depth}</td>
+      <td>${stageMap(q.stage)}</td>
+      <td>${flagMap[q.flag]}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// COMPARE MODAL — drives region cards & filtered charts
+// ═══════════════════════════════════════════════════════════
+function openCompare() {
+  pendingCompare = [...compareRegions];
+  ['ct','ny','ri'].forEach(r=>{
+    document.getElementById('cc-'+r).classList.toggle('selected', pendingCompare.includes(r));
+  });
+  document.getElementById('compareModal').classList.add('open');
+}
+function closeCompare() { document.getElementById('compareModal').classList.remove('open'); }
+function toggleCompare(r) {
+  if (pendingCompare.includes(r)) {
+    if (pendingCompare.length > 1) pendingCompare = pendingCompare.filter(x=>x!==r);
+  } else {
+    pendingCompare.push(r);
+  }
+  ['ct','ny','ri'].forEach(x=>document.getElementById('cc-'+x).classList.toggle('selected', pendingCompare.includes(x)));
+}
+function applyCompare() {
+  compareRegions = [...pendingCompare];
+  closeCompare();
+  // Force all-region view and rebuild everything
+  summaryRegion = 'all';
+  document.querySelectorAll('[id^="s-reg-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-reg-all').classList.add('active');
+  updateSummaryAll();
+}
+
+// ═══════════════════════════════════════════════════════════
+// RATIONALE TOGGLE
+// ═══════════════════════════════════════════════════════════
+function toggleRationale(id) {
+  const body = document.getElementById(id);
+  const icon = document.getElementById(id+'-icon');
+  const open = body.classList.toggle('open');
+  icon.classList.toggle('open', open);
+}
+
+// ═══════════════════════════════════════════════════════════
+// PDF GENERATION
+// ═══════════════════════════════════════════════════════════
+function generatePDF() {
+  document.getElementById('pdfOverlay').classList.add('show');
+  setTimeout(()=>{
+    const w = window.open('','_blank');
+    const regionTitle = summaryRegion==='all' ? 'All Regions' : D.regions[summaryRegion].label;
+    w.document.write(`<!DOCTYPE html><html><head>
+<meta charset="UTF-8"><title>AF Diagnostic Report — Draft 1</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;color:#1a1f3a;padding:36px;font-size:12px}
+.hdr{background:#1a2b6d;color:#fff;padding:26px 30px;border-radius:8px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-end}
+.hdr h1{font-family:'DM Serif Display',serif;font-size:24px;margin-bottom:4px}.hdr p{font-size:11px;opacity:.6}
+.draft{background:#c9b800;color:#1a2b6d;padding:3px 9px;border-radius:20px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.alert{background:#fff5f3;border-left:4px solid #f46748;padding:10px 14px;border-radius:6px;font-size:12px;color:#7a2a1a;margin-bottom:18px}
+.krow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.k{background:#fff;border:1px solid #e2e6f0;border-left:4px solid #7287e2;border-radius:8px;padding:14px}
+.k.red{border-left-color:#f46748}.k.teal{border-left-color:#8aaa79}.k.gold{border-left-color:#c9b800}
+.kl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#8f98bb;margin-bottom:4px}
+.kv{font-family:'DM Serif Display',serif;font-size:26px;color:#1a2b6d;line-height:1}.ks{font-size:10px;color:#8f98bb}
+.sec{font-family:'DM Serif Display',serif;font-size:17px;color:#1a2b6d;margin:18px 0 4px}.sub{font-size:10px;color:#8f98bb;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(114,135,226,.08)}
+th{background:#f0f2f8;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#8f98bb;padding:8px 12px;border-bottom:2px solid #e2e6f0}
+td{padding:8px 12px;border-bottom:1px solid #e2e6f0;font-size:11px}tr:last-child td{border-bottom:none}
+.sped-box{background:#fff5f3;border:1px solid #fcd5cc;border-radius:8px;padding:16px;margin-top:18px}
+.sped-box h3{font-family:'DM Serif Display',serif;font-size:15px;color:#7a2a1a;margin-bottom:6px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.si{background:#fff;border-radius:6px;padding:10px;border-top:3px solid #f46748}
+.si h4{font-size:11px;font-weight:700;color:#1a2b6d;margin-bottom:3px}.si p{font-size:10px;color:#8f98bb}
+.ft{margin-top:28px;padding-top:14px;border-top:1px solid #e2e6f0;font-size:10px;color:#8f98bb;display:flex;justify-content:space-between}
+@media print{body{padding:18px}}
+</style></head><body>
+<div class="hdr">
+  <div><h1>Achievement First Diagnostic Report</h1><p>${regionTitle} · SY 2026-27 · Generated ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</p></div>
+  <span class="draft">Draft 1 · Synthetic data</span>
+</div>
+<div class="alert" id="pdf-alert">⚠️ ${document.getElementById('summary-alert').innerHTML}</div>
+<div class="krow">
+  <div class="k red"><div class="kl">Open Seats</div><div class="kv">${document.getElementById('k-open').textContent}</div><div class="ks">${regionTitle}</div></div>
+  <div class="k teal"><div class="kl">Returns Confirmed</div><div class="kv">${document.getElementById('k-ret').textContent}</div><div class="ks">Confirmed returning</div></div>
+  <div class="k gold"><div class="kl">Offer Acceptance</div><div class="kv">83%</div><div class="ks">Network avg 2023-24</div></div>
+  <div class="k"><div class="kl">CT SPED Open</div><div class="kv" style="color:#f46748">65%</div><div class="ks">vs 20% in 2023-24</div></div>
+  <div class="k"><div class="kl">RI Open Rate</div><div class="kv" style="color:#dd8328">35%</div><div class="ks">vs 17% in 2023-24</div></div>
+</div>
+<div class="sec">Regional open rates: 2023-24 vs 2026-27</div><div class="sub">% of tracked positions currently open · synthetic data</div>
+<table><thead><tr><th>Region</th><th>2023-24 Open%</th><th>2026-27 Open%</th><th>Change</th><th>2023-24 Return%</th><th>2026-27 Return%</th></tr></thead>
+<tbody>
+<tr><td><strong>Connecticut</strong></td><td>9%</td><td style="color:#f46748;font-weight:700">21%</td><td>↑ +12pp</td><td>61%</td><td>64%</td></tr>
+<tr><td><strong>New York</strong></td><td>9%</td><td style="color:#dd8328;font-weight:700">16%</td><td>↑ +7pp</td><td>80%</td><td>63%</td></tr>
+<tr><td><strong>Rhode Island</strong></td><td>17%</td><td style="color:#f46748;font-weight:700">35%</td><td>↑ +18pp</td><td>72%</td><td>46%</td></tr>
+</tbody></table>
+<div class="sec">At-risk schools</div><div class="sub">Current season · sorted by open rate</div>
+<table><thead><tr><th>School</th><th>Region</th><th>Total</th><th>Open</th><th>Open Rate</th><th>SPED Open</th><th>Risk</th></tr></thead>
+<tbody>${D.schools.map(r=>{const rt=Math.round(r.open/r.total*100);return`<tr><td><strong>${r.school}</strong></td><td>${r.region}</td><td>${r.total}</td><td style="color:#f46748;font-weight:700">${r.open}</td><td style="color:${rt>30?'#f46748':'#dd8328'};font-weight:700">${rt}%</td><td>${r.sped}</td><td style="color:${r.risk==='high'?'#f46748':'#dd8328'};font-weight:700">${r.risk==='high'?'High Risk':'Monitor'}</td></tr>`;}).join('')}</tbody></table>
+<div class="sped-box">
+  <h3>🚨 SPED diagnostic — Connecticut</h3>
+  <p style="font-size:11px;color:#7a2a1a">Three schools account for 85% of all CT SPED open seats. CT SPED return rate collapsed from 58% to 30%. Retention failure, not supply.</p>
+  <div class="sg">
+    <div class="si"><h4>Amistad MS</h4><p>4/4 SPED open · 100%</p></div>
+    <div class="si"><h4>Elm City MS</h4><p>6/7 SPED open · 86%</p></div>
+    <div class="si"><h4>AF Hartford ES</h4><p>2/3 SPED open · 67%</p></div>
+  </div>
+</div>
+<div class="ft"><span>Achievement First Diagnostic Dashboard · Synthetic data · Internal use only</span><span>Draft 1 · ${new Date().toLocaleDateString()}</span></div>
+<script>window.onload=()=>window.print()<\/script>
+</body></html>`);
+    w.document.close();
+    document.getElementById('pdfOverlay').classList.remove('show');
+  }, 900);
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+window.addEventListener('load', ()=>{
+  updateSummaryAll();
+  // Pre-select all regions in compare modal
+  ['ct','ny','ri'].forEach(r=>document.getElementById('cc-'+r).classList.add('selected'));
+});
+</script>
+</body>
+</html>
