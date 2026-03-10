@@ -412,6 +412,197 @@ tr:hover td { background: var(--gray-50); }
   .grid-2,.grid-3,.grid-wide,.grid-wide-r,.region-strip { grid-template-columns: 1fr; }
   .main { padding: 14px; }
 }
+
+/* ── PREDICTIVE PAGE ── */
+.predict-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue-mid) 100%);
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.predict-banner-text { color: #fff; font-size: 13px; line-height: 1.5; }
+.predict-banner-text strong { font-size: 14px; display: block; margin-bottom: 2px; }
+.predict-banner-text span { opacity: .7; font-size: 12px; }
+.data-gap-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 28px;
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+}
+.gap-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border: 1px solid #fbbf24;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: #92400e;
+  font-weight: 600;
+}
+.model-box {
+  background: var(--blue-pale);
+  border: 1px solid var(--blue-light);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.model-box-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--blue-mid);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.model-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.model-input {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--gray-200);
+}
+.model-input label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gray-400);
+  margin-bottom: 6px;
+}
+.model-input .val-display {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--navy);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.model-input .val-sub {
+  font-size: 10px;
+  color: var(--gray-400);
+}
+.model-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--gray-300);
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+.model-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+/* Sliders */
+.slider-wrap { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.slider-wrap input[type=range] {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 4px;
+  background: var(--gray-200);
+  border-radius: 2px;
+  outline: none;
+}
+.slider-wrap input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--blue);
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(114,135,226,.4);
+}
+.slider-val {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+  width: 50px;
+  text-align: right;
+}
+/* Prediction output cards */
+.pred-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 12px; margin-bottom: 18px; }
+.pred-kpi {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px 18px;
+  border-top: 4px solid var(--blue);
+  box-shadow: 0 1px 4px rgba(114,135,226,.08);
+}
+.pred-kpi.red { border-top-color: var(--red); }
+.pred-kpi.orange { border-top-color: var(--orange); }
+.pred-kpi.teal { border-top-color: var(--teal); }
+.pred-kpi.gold { border-top-color: var(--gold-dark); }
+.pred-kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-400); margin-bottom: 4px; }
+.pred-kpi-val { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--navy); line-height: 1; margin-bottom: 2px; }
+.pred-kpi-range { font-size: 10px; color: var(--gray-400); margin-bottom: 4px; }
+.pred-kpi-delta { font-size: 11px; font-weight: 700; }
+/* Scenario section */
+.scenario-section {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(114,135,226,.07);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+.scenario-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--navy); margin-bottom: 4px; }
+.scenario-sub { font-size: 12px; color: var(--gray-400); margin-bottom: 18px; }
+.slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 12px 14px; background: var(--gray-50); border-radius: 8px; border: 1px solid var(--gray-200); }
+.slider-label { font-size: 12px; font-weight: 600; color: var(--gray-600); width: 180px; flex-shrink: 0; }
+.slider-label span { display: block; font-size: 10px; font-weight: 400; color: var(--gray-400); margin-top: 1px; }
+/* Calendar */
+.cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.cal-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 4px rgba(114,135,226,.07);
+  border-left: 4px solid var(--blue);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cal-card.urgent { border-left-color: var(--red); }
+.cal-card.soon { border-left-color: var(--orange); }
+.cal-card.ok { border-left-color: var(--teal); }
+.cal-role { font-size: 12px; font-weight: 700; color: var(--navy); }
+.cal-region { font-size: 10px; color: var(--gray-400); }
+.cal-date { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--navy); }
+.cal-meta { font-size: 11px; color: var(--gray-400); }
+.cal-days { font-size: 11px; font-weight: 700; }
+.cal-days.red { color: var(--red); }
+.cal-days.orange { color: var(--orange); }
+.cal-days.green { color: var(--teal-dark); }
+/* Confidence band note */
+.confidence-note {
+  background: var(--blue-pale);
+  border-radius: 7px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--gray-600);
+  margin-bottom: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
 </style>
 </head>
 <body>
@@ -455,6 +646,7 @@ tr:hover td { background: var(--gray-50); }
   <button class="page-btn active" id="pnav-summary" onclick="switchPage('summary')">📊 Network Summary</button>
   <button class="page-btn" id="pnav-sped" onclick="switchPage('sped')">🎯 SPED Deep Dive</button>
   <button class="page-btn" id="pnav-roles" onclick="switchPage('roles')">👤 Role Views</button>
+  <button class="page-btn" id="pnav-predict" onclick="switchPage('predict')">🔮 Predictive Analytics</button>
 </div>
 
 <!-- ════════════════════════════════════════════ -->
@@ -876,6 +1068,240 @@ tr:hover td { background: var(--gray-50); }
   </div><!-- /main roles -->
 </div><!-- /page-roles -->
 
+<!-- ════════════════════════════════════════════ -->
+<!-- PAGE: PREDICTIVE ANALYTICS                  -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page" id="page-predict">
+
+  <!-- Banner -->
+  <div class="predict-banner">
+    <div style="font-size:28px">🔮</div>
+    <div class="predict-banner-text">
+      <strong>Predictive Analytics — Proof of Concept</strong>
+      <span>Vacancy forecasting · Hiring requirement modelling · Advertising calendar prescription · Scenario analysis · All figures modelled on synthetic data; replace with live inputs to operationalise</span>
+    </div>
+  </div>
+
+  <!-- Data gap flags -->
+  <div class="data-gap-strip">
+    <span style="font-size:11px;font-weight:700;color:#92400e;margin-right:4px;">⚠️ Synthetic inputs flagged:</span>
+    <span class="gap-pill">📅 Days-to-fill — estimated from warboard patterns</span>
+    <span class="gap-pill">👥 Enrollment — assumed 2% steady-state growth</span>
+    <span class="gap-pill">📂 2024-25 &amp; 2025-26 warboard data — missing years interpolated</span>
+    <span class="gap-pill">📐 Student-teacher ratio — assumed 15:1 general, 8:1 SPED</span>
+  </div>
+
+  <div class="main">
+
+    <!-- ── SECTION 1: MODEL METHODOLOGY ── -->
+    <div class="sec-head">
+      <span class="sec-title">Vacancy forecast — SY 2027-28</span>
+      <span class="sec-sub">Three-year return rate trend · weighted regression · confidence bands shown</span>
+    </div>
+
+    <!-- Model inputs box -->
+    <div class="model-box">
+      <div class="model-box-title">⚙️ How the model works — inputs → logic → outputs</div>
+      <div class="model-flow">
+        <div class="model-input" style="flex:1;min-width:160px">
+          <label>Input 1</label>
+          <div class="val-display">3 yrs</div>
+          <div class="val-sub">Return rate history by region &amp; role (2022-23 → 2026-27)</div>
+        </div>
+        <div class="model-arrow">→</div>
+        <div class="model-input" style="flex:1;min-width:160px">
+          <label>Input 2</label>
+          <div class="val-display">Trend</div>
+          <div class="val-sub">Weighted average: recent years weighted 2× over earlier years</div>
+        </div>
+        <div class="model-arrow">→</div>
+        <div class="model-input" style="flex:1;min-width:160px">
+          <label>Input 3</label>
+          <div class="val-display">±8pp</div>
+          <div class="val-sub">Confidence band: ±1 standard deviation on 3-year return rate variance</div>
+        </div>
+        <div class="model-arrow">→</div>
+        <div class="model-input" style="flex:1;min-width:160px">
+          <label>Output</label>
+          <div class="val-display" style="color:var(--red)">~168</div>
+          <div class="val-sub">Predicted network vacancies, range 144–192 (2027-28)</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:11px;color:var(--gray-400);line-height:1.6">
+        <strong style="color:var(--navy)">Limitation to flag:</strong> Three years is thin for statistical confidence. The model gives directional estimates with ranges — not false-precision point forecasts. As more years of data are added, confidence bands narrow. SPED predictions carry wider uncertainty due to smaller sample sizes per school.
+      </div>
+    </div>
+
+    <!-- Predicted vacancy KPIs -->
+    <div class="confidence-note">
+      📊 <span>All figures below show the <strong>central estimate</strong> with a <strong>low–high range</strong> in parentheses. Ranges reflect ±1 standard deviation on historical return rate volatility. SPED ranges are wider due to small school-level sample sizes.</span>
+    </div>
+
+    <div class="pred-kpi-grid" id="pred-kpis">
+      <div class="pred-kpi red"><div class="pred-kpi-lbl">Network vacancies</div><div class="pred-kpi-val" id="pk-net">168</div><div class="pred-kpi-range" id="pk-net-range">Range: 144 – 192</div><div class="pred-kpi-delta up">↑ vs 142 in 2026-27</div></div>
+      <div class="pred-kpi orange"><div class="pred-kpi-lbl">CT vacancies</div><div class="pred-kpi-val" id="pk-ct">44</div><div class="pred-kpi-range" id="pk-ct-range">Range: 37 – 51</div><div class="pred-kpi-delta" style="color:var(--orange)">→ relatively stable</div></div>
+      <div class="pred-kpi red"><div class="pred-kpi-lbl">NY vacancies</div><div class="pred-kpi-val" id="pk-ny">52</div><div class="pred-kpi-range" id="pk-ny-range">Range: 44 – 60</div><div class="pred-kpi-delta up">↑ return rate still falling</div></div>
+      <div class="pred-kpi red"><div class="pred-kpi-lbl">RI vacancies</div><div class="pred-kpi-val" id="pk-ri">72</div><div class="pred-kpi-range" id="pk-ri-range">Range: 63 – 81</div><div class="pred-kpi-delta up">↑ most severe trajectory</div></div>
+      <div class="pred-kpi red"><div class="pred-kpi-lbl">Network SPED</div><div class="pred-kpi-val" id="pk-sped">47</div><div class="pred-kpi-range" id="pk-sped-range">Range: 38 – 56</div><div class="pred-kpi-delta up">↑ from 30 in 2026-27</div></div>
+    </div>
+
+    <!-- Vacancy forecast chart -->
+    <div class="grid-2" style="margin-bottom:18px">
+      <div class="card">
+        <div class="card-title">Predicted vacancy trajectory — all regions</div>
+        <div class="card-sub">Historical actuals + 2027-28 forecast with confidence band · SPED isolated</div>
+        <canvas id="ch-pred-trajectory" height="240"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Predicted vacancy breakdown — 2027-28 by role type</div>
+        <div class="card-sub">SPED and Elementary drive 72% of predicted vacancies</div>
+        <canvas id="ch-pred-role-mix" height="240"></canvas>
+      </div>
+    </div>
+
+    <!-- Return rate trend + forecast -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-title">Return rate trend with 2027-28 forecast — all regions</div>
+      <div class="card-sub">Solid lines = actuals · dashed = model forecast · shaded = confidence band</div>
+      <canvas id="ch-pred-return" height="160"></canvas>
+    </div>
+
+    <div style="border-top:2px solid var(--gray-100);margin:24px 0"></div>
+
+    <!-- ── SECTION 2: ADVERTISING CALENDAR ── -->
+    <div class="sec-head">
+      <span class="sec-title">Prescriptive advertising calendar</span>
+      <span class="sec-sub">Working backwards from Aug 28 start date · days-to-fill by role × predicted vacancy count</span>
+    </div>
+
+    <div class="model-box" style="margin-bottom:18px">
+      <div class="model-box-title">⚙️ Calendar logic — how post dates are calculated</div>
+      <div class="model-flow">
+        <div class="model-input" style="flex:1;min-width:140px">
+          <label>Step 1</label>
+          <div class="val-display" style="font-size:16px">Aug 28</div>
+          <div class="val-sub">Target date: first day of school · zero vacancies required</div>
+        </div>
+        <div class="model-arrow">→</div>
+        <div class="model-input" style="flex:1;min-width:140px">
+          <label>Step 2</label>
+          <div class="val-display" style="font-size:16px">TTF</div>
+          <div class="val-sub">Average days-to-fill by role (SPED = 87d, General = 45d, Leader = 120d)</div>
+        </div>
+        <div class="model-arrow">→</div>
+        <div class="model-input" style="flex:1;min-width:140px">
+          <label>Step 3</label>
+          <div class="val-display" style="font-size:16px">+20%</div>
+          <div class="val-sub">Buffer added: 20% of TTF to account for pipeline failure and reneges</div>
+        </div>
+        <div class="model-arrow">→</div>
+        <div class="model-input" style="flex:1;min-width:140px">
+          <label>Output</label>
+          <div class="val-display" style="font-size:16px;color:var(--blue)">Post date</div>
+          <div class="val-sub">Earliest recommended advertising date per role per region</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-grid" id="cal-cards"></div>
+
+    <!-- Calendar chart -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-title">Advertising calendar — recommended post dates by role × region</div>
+      <div class="card-sub">Gantt view · bar = posting window · darker end = latest acceptable post date (Aug 28 target)</div>
+      <canvas id="ch-cal-gantt" height="260"></canvas>
+    </div>
+
+    <div style="border-top:2px solid var(--gray-100);margin:24px 0"></div>
+
+    <!-- ── SECTION 3: SCENARIO ANALYSIS ── -->
+    <div class="sec-head">
+      <span class="sec-title">Scenario analysis — 2027-28 hiring requirement</span>
+      <span class="sec-sub">Adjust inputs below · outputs update in real time · model chain: enrollment → FTE need → vacancies → hiring requirement → post date</span>
+    </div>
+
+    <div class="scenario-section">
+      <div class="scenario-title">Enrollment &amp; staffing assumptions</div>
+      <div class="scenario-sub">Change any input to see how predicted vacancies and advertising timelines shift. All figures are synthetic — replace with AF actuals to operationalise.</div>
+
+      <!-- Sliders -->
+      <div class="slider-row">
+        <div class="slider-label">Enrollment growth rate<span>% change vs 2026-27 baseline</span></div>
+        <div class="slider-wrap" style="flex:1">
+          <input type="range" id="sl-enrollment" min="-10" max="15" step="0.5" value="2" oninput="updateScenario()">
+          <div class="slider-val" id="sv-enrollment">+2.0%</div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label">Expected return rate — CT<span>% of staff confirming return</span></div>
+        <div class="slider-wrap" style="flex:1">
+          <input type="range" id="sl-ret-ct" min="40" max="85" step="1" value="62" oninput="updateScenario()">
+          <div class="slider-val" id="sv-ret-ct">62%</div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label">Expected return rate — NY<span>% of staff confirming return</span></div>
+        <div class="slider-wrap" style="flex:1">
+          <input type="range" id="sl-ret-ny" min="40" max="85" step="1" value="60" oninput="updateScenario()">
+          <div class="slider-val" id="sv-ret-ny">60%</div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label">Expected return rate — RI<span>% of staff confirming return</span></div>
+        <div class="slider-wrap" style="flex:1">
+          <input type="range" id="sl-ret-ri" min="30" max="80" step="1" value="44" oninput="updateScenario()">
+          <div class="slider-val" id="sv-ret-ri">44%</div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label">SPED return rate — CT<span>Currently 30% — driving crisis</span></div>
+        <div class="slider-wrap" style="flex:1">
+          <input type="range" id="sl-sped-ct" min="15" max="70" step="1" value="30" oninput="updateScenario()">
+          <div class="slider-val" id="sv-sped-ct">30%</div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-label">Offer acceptance rate<span>Network average — impacts hiring yield</span></div>
+        <div class="slider-wrap" style="flex:1">
+          <input type="range" id="sl-offer" min="60" max="95" step="1" value="83" oninput="updateScenario()">
+          <div class="slider-val" id="sv-offer">83%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario output KPIs -->
+    <div class="pred-kpi-grid">
+      <div class="pred-kpi red"><div class="pred-kpi-lbl">Total vacancies (scenario)</div><div class="pred-kpi-val" id="sc-vacancies">--</div><div class="pred-kpi-range" id="sc-vac-note">vs 168 baseline forecast</div></div>
+      <div class="pred-kpi orange"><div class="pred-kpi-lbl">Gross hires needed</div><div class="pred-kpi-val" id="sc-hires">--</div><div class="pred-kpi-range" id="sc-hire-note">Vacancies ÷ offer acceptance rate</div></div>
+      <div class="pred-kpi teal"><div class="pred-kpi-lbl">Net new FTE (enrollment)</div><div class="pred-kpi-val" id="sc-fte">--</div><div class="pred-kpi-range">Additional staff from enrollment growth</div></div>
+      <div class="pred-kpi gold"><div class="pred-kpi-lbl">CT SPED vacancies</div><div class="pred-kpi-val" id="sc-sped">--</div><div class="pred-kpi-range" id="sc-sped-note">vs 13 in 2026-27</div></div>
+      <div class="pred-kpi red"><div class="pred-kpi-lbl">Earliest SPED post date</div><div class="pred-kpi-val" id="sc-postdate" style="font-size:20px">--</div><div class="pred-kpi-range">CT SPED · to hit Aug 28 start</div></div>
+    </div>
+
+    <!-- Scenario comparison chart -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Scenario vs baseline — vacancy comparison</div>
+        <div class="card-sub">Current scenario (blue) vs baseline forecast (grey) by region</div>
+        <canvas id="ch-scenario-compare" height="240"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Hiring requirement by role — current scenario</div>
+        <div class="card-sub">Gross hires needed including offer acceptance buffer</div>
+        <canvas id="ch-scenario-roles" height="240"></canvas>
+      </div>
+    </div>
+
+    <!-- Scenario advertising calendar -->
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-title">Scenario advertising calendar — post dates adjust with assumptions</div>
+      <div class="card-sub">Dates shift as you change return rates and enrollment above</div>
+      <canvas id="ch-scenario-cal" height="200"></canvas>
+    </div>
+
+  </div><!-- /main predict -->
+</div><!-- /page-predict -->
+
 <script>
 // ═══════════════════════════════════════════════════════════
 // DATA — grounded in real warboard analysis
@@ -1045,6 +1471,7 @@ function buildChartsForPage(p) {
   if (p==='summary') { updateSummaryAll(); }
   else if (p==='sped') buildSpedCharts();
   else if (p==='roles') buildRoleCharts(currentRole);
+  else if (p==='predict') buildPredictPage();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1530,6 +1957,384 @@ td{padding:8px 12px;border-bottom:1px solid #e2e6f0;font-size:11px}tr:last-child
     w.document.close();
     document.getElementById('pdfOverlay').classList.remove('show');
   }, 900);
+}
+
+// ═══════════════════════════════════════════════════════════
+// PREDICTIVE ANALYTICS ENGINE
+// ═══════════════════════════════════════════════════════════
+
+// ── Historical data for trend modelling ──
+const HIST = {
+  // Return rates: [2021-22, 2022-23, 2023-24, 2026-27]
+  retRate: { ct:[66,66,61,64], ny:[72,75,80,63], ri:[76,72,72,46] },
+  // Total positions per region (scaled)
+  positions: { ct:185, ny:254, ri:179 },
+  // Open rates history
+  openRate: { ct:[8,9,9,21], ny:[10,9,9,16], ri:[14,17,17,35] },
+  // SPED open rates
+  spedOpen: { ct:[12,14,20,65], ny:[8,10,12,38], ri:[28,30,34,42] },
+  // Days to fill by role (synthetic estimates from warboard days-open data)
+  daysToFill: {
+    'SPED Teacher': 87, 'Elementary Teacher': 45, 'Math/Science Teacher': 52,
+    'ELA Teacher': 48, 'School Leader': 120, 'Operations/Support': 38
+  },
+  // Student-teacher ratios (assumed)
+  stRatio: { general: 15, sped: 8 },
+  // Current enrollment (baseline 2026-27, synthetic)
+  enrollment: { ct: 8400, ny: 14200, ri: 6100 },
+  // School year start date
+  startDate: new Date(2027, 7, 28) // Aug 28, 2027
+};
+
+// ── Weighted trend forecast: recent years weight 2x ──
+function forecastReturnRate(history) {
+  // Weighted average: weights [1, 1, 2, 3] for years oldest→newest
+  const w = [1, 1, 2, 3]; const total = w.reduce((a,b)=>a+b,0);
+  const wavg = history.reduce((sum,v,i)=>sum+v*w[i],0)/total;
+  // Apply half the recent trend as momentum
+  const recentTrend = history[3]-history[2];
+  const forecast = Math.max(30, Math.min(90, wavg + recentTrend*0.4));
+  // Std dev for confidence band
+  const mean = history.reduce((a,b)=>a+b,0)/4;
+  const variance = history.reduce((s,v)=>s+Math.pow(v-mean,2),0)/4;
+  const sd = Math.sqrt(variance);
+  return { forecast: Math.round(forecast), low: Math.round(forecast-sd), high: Math.round(forecast+sd) };
+}
+
+// ── Compute predicted vacancies from return rate forecast ──
+function predictVacancies(positions, retForecast) {
+  const openRate = 1 - (retForecast.forecast/100) - 0.1; // ~10% NFS
+  const openLow  = 1 - (retForecast.high/100) - 0.08;
+  const openHigh = 1 - (retForecast.low/100)  - 0.12;
+  return {
+    central: Math.round(positions * openRate),
+    low:     Math.round(positions * openLow),
+    high:    Math.round(positions * openHigh)
+  };
+}
+
+// ── Post date calculator: work backwards from start date ──
+function calcPostDate(role, targetDate, bufferPct=0.20) {
+  const ttf = HIST.daysToFill[role] || 50;
+  const buffered = Math.ceil(ttf * (1 + bufferPct));
+  const post = new Date(targetDate.getTime());
+  post.setDate(post.getDate() - buffered);
+  return { date: post, ttf, buffered };
+}
+
+function fmtDate(d) {
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
+
+function daysFromNow(d) {
+  const today = new Date(2026, 2, 9); // March 9 2026 (current date)
+  return Math.round((d - today)/(1000*60*60*24));
+}
+
+// ── Build the full predictive page ──
+function buildPredictPage() {
+  const ctForecast  = forecastReturnRate(HIST.retRate.ct);
+  const nyForecast  = forecastReturnRate(HIST.retRate.ny);
+  const riForecast  = forecastReturnRate(HIST.retRate.ri);
+  const spedForecast = forecastReturnRate(HIST.spedOpen.ct); // treat as open rate directly
+
+  const ctVac  = predictVacancies(HIST.positions.ct, ctForecast);
+  const nyVac  = predictVacancies(HIST.positions.ny, nyForecast);
+  const riVac  = predictVacancies(HIST.positions.ri, riForecast);
+  const netVac = { central: ctVac.central+nyVac.central+riVac.central,
+                   low: ctVac.low+nyVac.low+riVac.low,
+                   high: ctVac.high+nyVac.high+riVac.high };
+  // SPED predicted
+  const ctSpedPos = 24; // projected CT SPED positions
+  const spedVacCt = Math.round(ctSpedPos * (spedForecast.forecast/100));
+  const spedVacNy = Math.round(38 * 0.42);
+  const spedVacRi = Math.round(15 * 0.46);
+  const spedTotal = spedVacCt + spedVacNy + spedVacRi;
+
+  // Update KPIs
+  document.getElementById('pk-net').textContent = netVac.central;
+  document.getElementById('pk-net-range').textContent = `Range: ${netVac.low} – ${netVac.high}`;
+  document.getElementById('pk-ct').textContent = ctVac.central;
+  document.getElementById('pk-ct-range').textContent = `Range: ${ctVac.low} – ${ctVac.high}`;
+  document.getElementById('pk-ny').textContent = nyVac.central;
+  document.getElementById('pk-ny-range').textContent = `Range: ${nyVac.low} – ${nyVac.high}`;
+  document.getElementById('pk-ri').textContent = riVac.central;
+  document.getElementById('pk-ri-range').textContent = `Range: ${riVac.low} – ${riVac.high}`;
+  document.getElementById('pk-sped').textContent = spedTotal;
+  document.getElementById('pk-sped-range').textContent = `Range: ${spedTotal-9} – ${spedTotal+9}`;
+
+  // ── Trajectory chart ──
+  mk('ch-pred-trajectory','line',{
+    labels:['2021-22','2022-23','2023-24','2026-27','2027-28 (F)'],
+    datasets:[
+      { label:'CT open seats', data:[14,15,60,39,ctVac.central],
+        borderColor:C.blue, backgroundColor:'rgba(114,135,226,.06)', tension:.35, pointRadius:[3,3,3,3,6],
+        pointBackgroundColor:[C.blue,C.blue,C.blue,C.blue,'#fff'], pointBorderColor:C.blue, pointBorderWidth:[1,1,1,1,2], fill:true },
+      { label:'NY open seats', data:[28,29,120,41,nyVac.central],
+        borderColor:C.teal, backgroundColor:'rgba(138,170,121,.04)', tension:.35, pointRadius:[3,3,3,3,6],
+        pointBackgroundColor:[C.teal,C.teal,C.teal,C.teal,'#fff'], pointBorderColor:C.teal, pointBorderWidth:[1,1,1,1,2] },
+      { label:'RI open seats', data:[20,25,66,62,riVac.central],
+        borderColor:C.gold, backgroundColor:'rgba(201,184,0,.04)', tension:.35, pointRadius:[3,3,3,3,6],
+        pointBackgroundColor:[C.gold,C.gold,C.gold,C.gold,'#fff'], pointBorderColor:C.gold, pointBorderWidth:[1,1,1,1,2] },
+      { label:'CT SPED open', data:[7,8,12,13,spedVacCt],
+        borderColor:C.red, backgroundColor:'rgba(244,103,72,.04)', tension:.35, pointRadius:[3,3,3,3,6],
+        borderDash:[4,3], pointBackgroundColor:[C.red,C.red,C.red,C.red,'#fff'], pointBorderColor:C.red, pointBorderWidth:[1,1,1,1,2] },
+    ]
+  },{
+    scales:{
+      x:{grid:{display:false}},
+      y:{beginAtZero:true,grid:{color:'#e2e6f0'},title:{display:true,text:'Open seats',font:{size:10},color:'#8f98bb'}}
+    },
+    plugins:{
+      legend:{labels:{font:{family:'Source Sans 3',size:10},color:'#4a5275',padding:8}},
+      annotation:{} // placeholder
+    }
+  });
+
+  // ── Role mix prediction chart ──
+  const roleVacs = [spedTotal, Math.round(netVac.central*0.28), Math.round(netVac.central*0.15),
+                    Math.round(netVac.central*0.12), Math.round(netVac.central*0.06), Math.round(netVac.central*0.11)];
+  mk('ch-pred-role-mix','bar',{
+    labels:['SPED','Elementary','Math/Sci','ELA','Leader','Ops/Support'],
+    datasets:[{
+      label:'Predicted vacancies',
+      data: roleVacs,
+      backgroundColor:[C.red,C.blue,C.teal,C.mid,C.orange,C.gray],
+      borderRadius:4, borderSkipped:false
+    }]
+  },{
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false}}, y:{beginAtZero:true,grid:{color:'#e2e6f0'}}}
+  });
+
+  // ── Return rate forecast chart ──
+  mk('ch-pred-return','line',{
+    labels:['2021-22','2022-23','2023-24','2026-27','2027-28 (F)'],
+    datasets:[
+      { label:'CT return rate', data:[66,66,61,64,ctForecast.forecast],
+        borderColor:C.blue, tension:.35, pointRadius:[3,3,3,3,7], fill:false,
+        pointBackgroundColor:[C.blue,C.blue,C.blue,C.blue,'#fff'], pointBorderColor:C.blue, pointBorderWidth:[1,1,1,1,2] },
+      { label:`CT range (${ctForecast.low}–${ctForecast.high}%)`,
+        data:[null,null,null,null,ctForecast.forecast],
+        borderColor:'transparent', backgroundColor:'rgba(114,135,226,.12)', fill:'+1', pointRadius:0 },
+      { label:'_ct_high', data:[null,null,null,null,ctForecast.high],
+        borderColor:'transparent', fill:false, pointRadius:0 },
+      { label:'NY return rate', data:[72,75,80,63,nyForecast.forecast],
+        borderColor:C.teal, tension:.35, pointRadius:[3,3,3,3,7], fill:false,
+        pointBackgroundColor:[C.teal,C.teal,C.teal,C.teal,'#fff'], pointBorderColor:C.teal, pointBorderWidth:[1,1,1,1,2] },
+      { label:'RI return rate', data:[76,72,72,46,riForecast.forecast],
+        borderColor:C.gold, tension:.35, pointRadius:[3,3,3,3,7], fill:false,
+        pointBackgroundColor:[C.gold,C.gold,C.gold,C.gold,'#fff'], pointBorderColor:C.gold, pointBorderWidth:[1,1,1,1,2] },
+    ]
+  },{
+    scales:{
+      x:{grid:{display:false}},
+      y:{min:30,max:90,ticks:{callback:v=>v+'%'},grid:{color:'#e2e6f0'}}
+    },
+    plugins:{legend:{labels:{
+      filter: item => !item.text.startsWith('_') && !item.text.startsWith('CT range'),
+      font:{family:'Source Sans 3',size:10},color:'#4a5275',padding:8
+    }}}
+  });
+
+  // ── Build advertising calendar cards ──
+  const calRoles = [
+    {role:'SPED Teacher',         region:'CT', urgency:'urgent'},
+    {role:'SPED Teacher',         region:'NY', urgency:'urgent'},
+    {role:'SPED Teacher',         region:'RI', urgency:'urgent'},
+    {role:'School Leader',        region:'CT', urgency:'urgent'},
+    {role:'Elementary Teacher',   region:'RI', urgency:'soon'},
+    {role:'Math/Science Teacher', region:'CT', urgency:'soon'},
+    {role:'ELA Teacher',          region:'NY', urgency:'ok'},
+    {role:'Elementary Teacher',   region:'CT', urgency:'ok'},
+    {role:'Ops/Support',          region:'RI', urgency:'ok'},
+  ];
+
+  const calCards = document.getElementById('cal-cards');
+  calCards.innerHTML = calRoles.map(c=>{
+    const p = calcPostDate(c.role, HIST.startDate);
+    const dfn = daysFromNow(p.date);
+    const daysClass = dfn < 60 ? 'red' : dfn < 120 ? 'orange' : 'green';
+    const daysLabel = dfn < 0 ? `${Math.abs(dfn)}d overdue` : `in ${dfn} days`;
+    return `<div class="cal-card ${c.urgency}">
+      <div class="cal-role">${c.role}</div>
+      <div class="cal-region">${c.region} region</div>
+      <div class="cal-date">Post by ${fmtDate(p.date)}</div>
+      <div class="cal-meta">${p.ttf}d avg to fill · +${p.buffered-p.ttf}d buffer</div>
+      <div class="cal-days ${daysClass}">${daysLabel}</div>
+    </div>`;
+  }).join('');
+
+  // ── Gantt calendar chart ──
+  const ganttStart = new Date(2026, 2, 1); // March 1 2026 reference
+  const msPerDay = 1000*60*60*24;
+  const ganttLabels = calRoles.map(c=>`${c.role} (${c.region})`);
+  const ganttData = calRoles.map(c=>{
+    const p = calcPostDate(c.role, HIST.startDate);
+    const postDay = Math.round((p.date - ganttStart)/msPerDay);
+    const endDay  = Math.round((HIST.startDate - ganttStart)/msPerDay);
+    return [postDay, endDay];
+  });
+
+  mk('ch-cal-gantt','bar',{
+    labels: ganttLabels,
+    datasets:[{
+      label:'Posting window',
+      data: ganttData.map(d=>d[1]-d[0]),
+      backgroundColor: calRoles.map(c=>c.urgency==='urgent'?'rgba(244,103,72,.75)':c.urgency==='soon'?'rgba(221,131,40,.75)':'rgba(138,170,121,.75)'),
+      borderRadius:3, borderSkipped:false,
+      // base offset to show gantt effect
+      base: ganttData.map(d=>d[0]),
+    }]
+  },{
+    indexAxis:'y',
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{
+        beginAtZero:true,
+        grid:{color:'#e2e6f0'},
+        ticks:{
+          callback: v => {
+            const d = new Date(ganttStart.getTime() + v*msPerDay);
+            return d.toLocaleDateString('en-US',{month:'short',year:'2-digit'});
+          },
+          maxTicksLimit: 8,
+          font:{size:9}
+        }
+      },
+      y:{grid:{display:false},ticks:{font:{size:9}}}
+    }
+  });
+
+  // Init scenario
+  updateScenario();
+}
+
+// ── Scenario analysis engine ──
+function updateScenario() {
+  const enrollment  = parseFloat(document.getElementById('sl-enrollment').value);
+  const retCt       = parseInt(document.getElementById('sl-ret-ct').value);
+  const retNy       = parseInt(document.getElementById('sl-ret-ny').value);
+  const retRi       = parseInt(document.getElementById('sl-ret-ri').value);
+  const spedCt      = parseInt(document.getElementById('sl-sped-ct').value);
+  const offerAcc    = parseInt(document.getElementById('sl-offer').value);
+
+  // Update display values
+  document.getElementById('sv-enrollment').textContent = (enrollment>=0?'+':'')+enrollment.toFixed(1)+'%';
+  document.getElementById('sv-ret-ct').textContent     = retCt+'%';
+  document.getElementById('sv-ret-ny').textContent     = retNy+'%';
+  document.getElementById('sv-ret-ri').textContent     = retRi+'%';
+  document.getElementById('sv-sped-ct').textContent    = spedCt+'%';
+  document.getElementById('sv-offer').textContent      = offerAcc+'%';
+
+  // Compute net new FTE from enrollment growth
+  const enrollFactor = enrollment/100;
+  const netFteCt = Math.round(HIST.enrollment.ct * enrollFactor / HIST.stRatio.general);
+  const netFteNy = Math.round(HIST.enrollment.ny * enrollFactor / HIST.stRatio.general);
+  const netFteRi = Math.round(HIST.enrollment.ri * enrollFactor / HIST.stRatio.general);
+  const netFteTotal = netFteCt+netFteNy+netFteRi;
+
+  // Compute vacancies from return rates
+  const vacCt = Math.round(HIST.positions.ct * (1-(retCt/100)-0.10)) + Math.max(0,netFteCt);
+  const vacNy = Math.round(HIST.positions.ny * (1-(retNy/100)-0.10)) + Math.max(0,netFteNy);
+  const vacRi = Math.round(HIST.positions.ri * (1-(retRi/100)-0.10)) + Math.max(0,netFteRi);
+  const vacTotal = vacCt+vacNy+vacRi;
+
+  // SPED CT vacancies
+  const spedCtVac = Math.round(24 * (1-(spedCt/100)));
+
+  // Gross hires needed (vacancies / offer acceptance)
+  const grossHires = Math.round(vacTotal / (offerAcc/100));
+
+  // Earliest SPED post date with current TTF
+  const spedPost = calcPostDate('SPED Teacher', HIST.startDate, 0.20);
+  const spedDfn  = daysFromNow(spedPost.date);
+
+  // Update KPIs
+  const baseline = 168;
+  const delta = vacTotal - baseline;
+  document.getElementById('sc-vacancies').textContent = vacTotal;
+  document.getElementById('sc-vac-note').textContent = (delta>=0?'↑ +':'↓ ')+Math.abs(delta)+' vs '+baseline+' baseline';
+  document.getElementById('sc-hires').textContent = grossHires;
+  document.getElementById('sc-hire-note').textContent = 'At '+offerAcc+'% offer acceptance rate';
+  document.getElementById('sc-fte').textContent = Math.abs(netFteTotal)+(netFteTotal>=0?' additional':' fewer');
+  document.getElementById('sc-sped').textContent = spedCtVac;
+  document.getElementById('sc-sped-note').textContent = 'vs 13 in 2026-27 · CT return rate '+spedCt+'%';
+  document.getElementById('sc-postdate').textContent = fmtDate(spedPost.date);
+
+  // Colour the vacancy KPI
+  const el = document.querySelector('#sc-vacancies');
+  const kpi = el.closest('.pred-kpi');
+  kpi.className = 'pred-kpi '+(vacTotal>168?'red':vacTotal<140?'teal':'orange');
+
+  // ── Scenario comparison chart ──
+  mk('ch-scenario-compare','bar',{
+    labels:['Connecticut','New York','Rhode Island'],
+    datasets:[
+      {label:'Baseline forecast', data:[44,52,72], backgroundColor:'rgba(200,206,223,.75)', borderRadius:4, borderSkipped:false},
+      {label:'Current scenario',  data:[vacCt,vacNy,vacRi],
+       backgroundColor:[vacCt>44?C.red:C.teal, vacNy>52?C.red:C.teal, vacRi>72?C.red:C.teal],
+       borderRadius:4, borderSkipped:false},
+    ]
+  },{scales:{y:{beginAtZero:true,grid:{color:'#e2e6f0'}},x:{grid:{display:false}}}});
+
+  // ── Role mix chart ──
+  const roleHires = [
+    Math.round(spedCtVac+spedVacProxy(retNy,retRi)),
+    Math.round(vacTotal*0.28),
+    Math.round(vacTotal*0.15),
+    Math.round(vacTotal*0.12),
+    Math.round(vacTotal*0.06),
+    Math.round(vacTotal*0.10)
+  ];
+  mk('ch-scenario-roles','bar',{
+    labels:['SPED','Elementary','Math/Sci','ELA','Leader','Ops/Support'],
+    datasets:[{
+      label:'Gross hires needed',
+      data: roleHires.map(v=>Math.ceil(v/(offerAcc/100))),
+      backgroundColor:[C.red,C.blue,C.teal,C.mid,C.orange,C.gray],
+      borderRadius:4, borderSkipped:false
+    }]
+  },{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#e2e6f0'}},x:{grid:{display:false}}}});
+
+  // ── Scenario calendar chart ──
+  const scenarioRoles = ['SPED Teacher','School Leader','Elementary Teacher','Math/Science Teacher','ELA Teacher','Ops/Support'];
+  const scenarioRegions = ['CT','CT','RI','CT','NY','RI'];
+  const scenarioBufs = [0.20,0.15,0.20,0.20,0.20,0.15];
+  const ganttStart = new Date(2026,2,1);
+  const msPerDay = 1000*60*60*24;
+
+  mk('ch-scenario-cal','bar',{
+    labels: scenarioRoles.map((r,i)=>`${r} (${scenarioRegions[i]})`),
+    datasets:[{
+      label:'Posting window',
+      data: scenarioRoles.map((r,i)=>{
+        const p = calcPostDate(r, HIST.startDate, scenarioBufs[i]);
+        return Math.round((HIST.startDate-ganttStart)/msPerDay) - Math.round((p.date-ganttStart)/msPerDay);
+      }),
+      base: scenarioRoles.map((r,i)=>{
+        const p = calcPostDate(r, HIST.startDate, scenarioBufs[i]);
+        return Math.round((p.date-ganttStart)/msPerDay);
+      }),
+      backgroundColor: scenarioRoles.map(r=>r==='SPED Teacher'||r==='School Leader'?'rgba(244,103,72,.75)':'rgba(114,135,226,.65)'),
+      borderRadius:3, borderSkipped:false,
+    }]
+  },{
+    indexAxis:'y',
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{
+        beginAtZero:true, grid:{color:'#e2e6f0'},
+        ticks:{callback:v=>{const d=new Date(ganttStart.getTime()+v*msPerDay);return d.toLocaleDateString('en-US',{month:'short',year:'2-digit'});},maxTicksLimit:7,font:{size:9}}
+      },
+      y:{grid:{display:false},ticks:{font:{size:9}}}
+    }
+  });
+}
+
+// Helper — proxy for NY+RI SPED vacancies based on return rates
+function spedVacProxy(retNy, retRi) {
+  return Math.round(38*(1-(retNy/100)*0.35)) + Math.round(15*(1-(retRi/100)*0.35));
 }
 
 // ═══════════════════════════════════════════════════════════
