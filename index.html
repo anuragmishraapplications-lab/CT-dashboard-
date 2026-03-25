@@ -4,89 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Achievement First Diagnostic Dashboard — Draft 1</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
 :root {
-  --blue: #7287e2;
-  --navy: #1a2b6d;
-  --navy-light: #243785;
-  --blue-mid: #4a5fba;
-  --blue-light: #e8ebfa;
-  --blue-pale: #f4f5fd;
-  --gold: #e8d33f;
-  --gold-dark: #c9b800;
-  --teal: #8aaa79;
-  --teal-dark: #5d8050;
-  --orange: #dd8328;
-  --red: #f46748;
-  --red-dark: #c94830;
+  --blue: #5c73d4;
+  --navy: #0f1f5c;
+  --navy-light: #162580;
+  --blue-mid: #3a52a8;
+  --blue-light: #e4e9f8;
+  --blue-pale: #f2f4fc;
+  --gold: #d4a847;
+  --gold-dark: #b08c2a;
+  --teal: #3d9e7a;
+  --teal-dark: #2c7559;
+  --teal-light: #e6f5f0;
+  --orange: #d4762a;
+  --red: #d94f36;
+  --red-dark: #b03525;
+  --red-light: #fdf0ed;
   --white: #ffffff;
-  --gray-50: #f8f9fc;
-  --gray-100: #f0f2f8;
-  --gray-200: #e2e6f0;
-  --gray-300: #c8cedf;
-  --gray-400: #8f98bb;
-  --gray-600: #4a5275;
-  --gray-800: #232840;
-  --text: #1a1f3a;
+  --gray-50: #f7f8fc;
+  --gray-100: #eef0f7;
+  --gray-200: #dde1ef;
+  --gray-300: #bfc5d9;
+  --gray-400: #8892b0;
+  --gray-600: #3d4a72;
+  --gray-800: #1a2040;
+  --text: #0f1530;
+  --shadow-sm: 0 1px 3px rgba(15,31,92,.06), 0 1px 2px rgba(15,31,92,.04);
+  --shadow-md: 0 4px 12px rgba(15,31,92,.08), 0 1px 3px rgba(15,31,92,.05);
+  --shadow-lg: 0 8px 28px rgba(15,31,92,.12), 0 2px 6px rgba(15,31,92,.06);
+  --radius: 8px;
+  --radius-lg: 12px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Source Sans 3', sans-serif; background: var(--gray-50); color: var(--text); min-height: 100vh; font-size: 14px; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--gray-50); color: var(--text); min-height: 100vh; font-size: 14px; -webkit-font-smoothing: antialiased; }
 
 /* ── TOPBAR ── */
 .topbar {
   background: var(--navy);
-  height: 58px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 28px;
+  padding: 0 32px;
   position: sticky;
   top: 0;
   z-index: 200;
-  box-shadow: 0 2px 16px rgba(26,43,109,.35);
+  box-shadow: 0 1px 0 rgba(255,255,255,.05), 0 2px 20px rgba(15,31,92,.4);
 }
-.topbar-brand { display: flex; align-items: center; gap: 14px; }
-.topbar-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: #fff; letter-spacing: .01em; }
+.topbar-brand { display: flex; align-items: center; gap: 12px; }
+.topbar-logo {
+  width: 28px; height: 28px;
+  background: var(--blue);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff; letter-spacing: -.02em;
+  flex-shrink: 0;
+}
+.topbar-title { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; color: #fff; letter-spacing: -.01em; }
+.topbar-divider { width: 1px; height: 18px; background: rgba(255,255,255,.15); }
 .draft-pill {
-  background: var(--gold);
-  color: var(--navy);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .1em;
+  background: rgba(212,168,71,.2);
+  border: 1px solid rgba(212,168,71,.4);
+  color: #d4a847;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 20px;
+  padding: 2px 8px;
+  border-radius: 4px;
 }
-.topbar-meta { font-size: 11px; color: rgba(255,255,255,.45); }
+.topbar-meta { font-size: 11px; color: rgba(255,255,255,.35); letter-spacing: .01em; }
 
 /* ── PAGE NAV ── */
 .page-nav {
-  background: var(--navy-light);
+  background: var(--navy);
   display: flex;
   align-items: center;
-  padding: 0 28px;
+  padding: 0 32px;
   gap: 0;
-  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-top: 1px solid rgba(255,255,255,.06);
+  border-bottom: 1px solid rgba(0,0,0,.15);
 }
 .page-btn {
-  font-family: 'Source Sans 3', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
-  font-weight: 600;
-  color: rgba(255,255,255,.5);
+  font-weight: 500;
+  color: rgba(255,255,255,.45);
   background: none;
   border: none;
-  border-bottom: 3px solid transparent;
-  padding: 13px 18px;
+  border-bottom: 2px solid transparent;
+  padding: 11px 16px;
   cursor: pointer;
-  transition: all .18s;
-  letter-spacing: .02em;
+  transition: all .15s;
+  letter-spacing: .03em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.page-btn:hover { color: rgba(255,255,255,.8); }
-.page-btn.active { color: #fff; border-bottom-color: var(--gold); }
+.page-btn:hover { color: rgba(255,255,255,.75); }
+.page-btn.active { color: #fff; border-bottom-color: var(--blue); font-weight: 600; }
 
 /* ── ROLE BAR ── */
 .role-bar {
@@ -94,85 +112,85 @@ body { font-family: 'Source Sans 3', sans-serif; background: var(--gray-50); col
   border-bottom: 1px solid var(--gray-200);
   display: flex;
   align-items: stretch;
-  padding: 0 28px;
+  padding: 0 32px;
   gap: 0;
 }
-.role-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); display: flex; align-items: center; margin-right: 12px; }
+.role-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); display: flex; align-items: center; margin-right: 14px; }
 .role-btn {
-  font-family: 'Source Sans 3', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--gray-400);
   background: none;
   border: none;
-  border-bottom: 3px solid transparent;
-  padding: 13px 18px;
+  border-bottom: 2px solid transparent;
+  padding: 12px 16px;
   cursor: pointer;
-  transition: all .18s;
+  transition: all .15s;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 .role-btn:hover { color: var(--navy); }
-.role-btn.active { color: var(--navy); border-bottom-color: var(--blue); }
-.role-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.role-btn.active { color: var(--navy); border-bottom-color: var(--blue); font-weight: 600; }
+.role-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
 /* ── CONTROL BAR ── */
 .control-bar {
   background: #fff;
   border-bottom: 1px solid var(--gray-200);
-  padding: 10px 28px;
+  padding: 9px 32px;
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
 }
-.ctrl-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); margin-right: 4px; }
+.ctrl-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); margin-right: 2px; }
 .filter-btn {
-  padding: 5px 13px;
-  font-family: 'Source Sans 3', sans-serif;
+  padding: 5px 12px;
+  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
-  font-weight: 600;
-  border: 1.5px solid var(--gray-200);
-  border-radius: 20px;
+  font-weight: 500;
+  border: 1px solid var(--gray-200);
+  border-radius: 5px;
   background: #fff;
   color: var(--gray-600);
   cursor: pointer;
-  transition: all .15s;
+  transition: all .12s;
 }
 .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
-.filter-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.filter-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
 .compare-btn {
-  padding: 5px 13px;
-  font-family: 'Source Sans 3', sans-serif;
+  padding: 5px 12px;
+  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
-  font-weight: 600;
-  border: 1.5px solid var(--gray-300);
-  border-radius: 20px;
+  font-weight: 500;
+  border: 1px solid var(--gray-200);
+  border-radius: 5px;
   background: #fff;
   color: var(--gray-600);
   cursor: pointer;
-  transition: all .15s;
+  transition: all .12s;
   display: flex; align-items: center; gap: 5px;
 }
 .compare-btn:hover { border-color: var(--navy); color: var(--navy); }
 .compare-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-.vdiv { width: 1px; height: 20px; background: var(--gray-200); margin: 0 6px; }
+.vdiv { width: 1px; height: 18px; background: var(--gray-200); margin: 0 4px; }
 .pdf-btn {
   margin-left: auto;
-  padding: 6px 16px;
+  padding: 6px 14px;
   background: var(--navy);
   color: #fff;
   border: none;
-  border-radius: 6px;
-  font-family: 'Source Sans 3', sans-serif;
+  border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: background .15s;
+  transition: background .12s;
   letter-spacing: .02em;
 }
 .pdf-btn:hover { background: var(--blue-mid); }
@@ -182,7 +200,8 @@ body { font-family: 'Source Sans 3', sans-serif; background: var(--gray-50); col
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(26,43,109,.6);
+  background: rgba(15,31,92,.55);
+  backdrop-filter: blur(4px);
   z-index: 300;
   align-items: center;
   justify-content: center;
@@ -190,186 +209,193 @@ body { font-family: 'Source Sans 3', sans-serif; background: var(--gray-50); col
 .compare-modal.open { display: flex; }
 .compare-box {
   background: #fff;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   padding: 28px 32px;
-  width: 480px;
+  width: 440px;
   max-width: 95vw;
-  box-shadow: 0 20px 60px rgba(26,43,109,.25);
+  box-shadow: var(--shadow-lg);
 }
-.compare-box h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 6px; }
-.compare-box p { font-size: 12px; color: var(--gray-400); margin-bottom: 20px; }
-.region-checkboxes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.compare-box h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 5px; }
+.compare-box p { font-size: 12px; color: var(--gray-400); margin-bottom: 18px; line-height: 1.5; }
+.region-checkboxes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
 .region-check {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 14px;
-  border: 1.5px solid var(--gray-200);
-  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: all .15s;
-  font-size: 13px; font-weight: 600; color: var(--gray-600);
+  transition: all .12s;
+  font-size: 13px; font-weight: 500; color: var(--gray-600);
 }
 .region-check:hover { border-color: var(--blue); color: var(--navy); }
 .region-check.selected { border-color: var(--blue); background: var(--blue-pale); color: var(--navy); }
 .region-check input { display: none; }
-.region-check-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
-.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
-.modal-btn { padding: 8px 20px; border-radius: 7px; font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; border: none; }
+.region-check-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.modal-btn { padding: 8px 18px; border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border: none; }
 .modal-btn.primary { background: var(--navy); color: #fff; }
 .modal-btn.secondary { background: var(--gray-100); color: var(--gray-600); }
 
 /* ── MAIN ── */
-.main { padding: 22px 28px; }
+.main { padding: 24px 32px; }
 
 /* ── RATIONALE BOX ── */
 .rationale {
-  background: linear-gradient(135deg, var(--blue-pale), #fff);
+  background: var(--blue-pale);
   border: 1px solid var(--blue-light);
-  border-left: 4px solid var(--blue);
-  border-radius: 8px;
-  margin-bottom: 20px;
+  border-left: 3px solid var(--blue);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
   overflow: hidden;
 }
 .rationale-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 11px 16px;
   cursor: pointer;
   user-select: none;
 }
-.rationale-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--blue); }
-.rationale-toggle { font-size: 12px; color: var(--gray-400); transition: transform .2s; }
+.rationale-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--blue-mid); }
+.rationale-toggle { font-size: 11px; color: var(--gray-400); transition: transform .2s; }
 .rationale-toggle.open { transform: rotate(180deg); }
-.rationale-body { padding: 0 16px 14px; font-size: 13px; line-height: 1.6; color: var(--gray-600); display: none; }
+.rationale-body { padding: 0 16px 14px; font-size: 12.5px; line-height: 1.65; color: var(--gray-600); display: none; }
 .rationale-body.open { display: block; }
 
 /* ── SECTION HEADER ── */
-.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
-.sec-title { font-family: 'DM Serif Display', serif; font-size: 21px; color: var(--navy); }
-.sec-sub { font-size: 12px; color: var(--gray-400); }
+.sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); font-weight: 600; }
+.sec-sub { font-size: 11px; color: var(--gray-400); }
 
 /* ── KPI GRID ── */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 20px; }
 .kpi {
   background: #fff;
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 16px 18px;
-  border-left: 4px solid var(--blue);
-  box-shadow: 0 1px 4px rgba(114,135,226,.07);
-  transition: transform .15s;
+  border-left: 3px solid var(--blue);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .15s, transform .15s;
 }
-.kpi:hover { transform: translateY(-2px); }
+.kpi:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
 .kpi.red { border-left-color: var(--red); }
 .kpi.gold { border-left-color: var(--gold-dark); }
 .kpi.teal { border-left-color: var(--teal); }
 .kpi.navy { border-left-color: var(--navy); }
 .kpi.orange { border-left-color: var(--orange); }
-.kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-400); margin-bottom: 5px; }
-.kpi-val { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--navy); line-height: 1; margin-bottom: 3px; }
+.kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-400); margin-bottom: 6px; }
+.kpi-val { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--navy); line-height: 1; margin-bottom: 3px; font-weight: 600; }
 .kpi-sub { font-size: 11px; color: var(--gray-400); }
-.kpi-trend { font-size: 11px; font-weight: 700; margin-top: 4px; }
+.kpi-trend { font-size: 11px; font-weight: 600; margin-top: 4px; }
 .up { color: var(--red); } .dn { color: var(--teal-dark); }
 
 /* ── ALERT ── */
 .alert {
-  background: #fff5f3;
-  border: 1px solid #fcd5cc;
-  border-left: 4px solid var(--red);
-  border-radius: 8px;
+  background: var(--red-light);
+  border: 1px solid rgba(217,79,54,.15);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius);
   padding: 11px 15px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: #7a2a1a;
   margin-bottom: 18px;
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.55;
+}
+.alert-icon {
+  width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px;
+  background: var(--red); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 9px; font-weight: 700;
 }
 
 /* ── CHART LAYOUTS ── */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-.grid-wide { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; margin-bottom: 18px; }
-.grid-wide-r { display: grid; grid-template-columns: 2fr 3fr; gap: 14px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.grid-wide { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; margin-bottom: 16px; }
+.grid-wide-r { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; margin-bottom: 16px; }
 .span2 { grid-column: 1 / -1; }
 
 /* ── CARD ── */
 .card {
   background: #fff;
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 18px 20px;
-  box-shadow: 0 1px 4px rgba(114,135,226,.07);
+  box-shadow: var(--shadow-sm);
 }
-.card-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.card-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 3px; letter-spacing: -.01em; }
 .card-sub { font-size: 11px; color: var(--gray-400); margin-bottom: 14px; }
 .chart-wrap { position: relative; }
 
 /* ── REGION CARDS ── */
-.region-strip { display: grid; gap: 12px; margin-bottom: 18px; }
+.region-strip { display: grid; gap: 10px; margin-bottom: 16px; }
 .region-strip.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .region-strip.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .region-strip.cols-1 { grid-template-columns: 1fr; max-width: 380px; }
 .reg-card {
   background: #fff;
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 18px 20px;
-  box-shadow: 0 1px 4px rgba(114,135,226,.07);
-  border-top: 4px solid var(--blue);
+  box-shadow: var(--shadow-sm);
+  border-top: 3px solid var(--blue);
 }
 .reg-card.ct { border-top-color: var(--blue); }
 .reg-card.ny { border-top-color: var(--teal); }
 .reg-card.ri { border-top-color: var(--gold-dark); }
-.reg-name { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+.reg-name { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--navy); margin-bottom: 12px; font-weight: 600; }
 .reg-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
 .reg-row-lbl { color: var(--gray-400); }
-.reg-row-val { font-weight: 700; color: var(--text); }
-.mini-bar { height: 5px; border-radius: 3px; background: var(--gray-100); overflow: hidden; display: flex; margin-top: 10px; }
+.reg-row-val { font-weight: 600; color: var(--text); }
+.mini-bar { height: 4px; border-radius: 3px; background: var(--gray-100); overflow: hidden; display: flex; margin-top: 10px; }
 .mb-seg { height: 100%; }
 
 /* ── TABLE ── */
-.table-card { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(114,135,226,.07); margin-bottom: 18px; overflow: hidden; }
+.table-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 16px; overflow: hidden; }
 .table-head { padding: 16px 20px 0; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
-th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); padding: 8px 14px; border-bottom: 2px solid var(--gray-100); white-space: nowrap; }
+th { text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gray-400); padding: 9px 14px; border-bottom: 1px solid var(--gray-200); white-space: nowrap; background: var(--gray-50); }
 td { padding: 9px 14px; font-size: 12px; border-bottom: 1px solid var(--gray-100); }
 tr:last-child td { border-bottom: none; }
 tr:hover td { background: var(--gray-50); }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
-.b-red { background: #fde8e3; color: var(--red-dark); }
-.b-gold { background: #fdf6d0; color: #8a7000; }
-.b-teal { background: #eaf3e6; color: var(--teal-dark); }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; letter-spacing: .02em; }
+.b-red { background: var(--red-light); color: var(--red-dark); }
+.b-gold { background: #fdf3e0; color: #8a5a00; }
+.b-teal { background: var(--teal-light); color: var(--teal-dark); }
 .b-blue { background: var(--blue-light); color: var(--navy); }
 .b-gray { background: var(--gray-100); color: var(--gray-400); }
 
 /* ── FUNNEL BARS ── */
 .funnel-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
 .fn-lbl { width: 130px; font-size: 11px; color: var(--gray-600); flex-shrink: 0; }
-.fn-wrap { flex: 1; height: 20px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
-.fn-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 7px; font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; }
-.fn-val { width: 44px; text-align: right; font-size: 11px; font-weight: 700; color: var(--navy); flex-shrink: 0; }
+.fn-wrap { flex: 1; height: 18px; background: var(--gray-100); border-radius: 3px; overflow: hidden; }
+.fn-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; padding-left: 7px; font-size: 10px; font-weight: 600; color: #fff; white-space: nowrap; }
+.fn-val { width: 44px; text-align: right; font-size: 11px; font-weight: 600; color: var(--navy); flex-shrink: 0; }
 
 /* ── SPED SCHOOL GRID ── */
-.sped-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.sped-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; }
 .sped-card {
   background: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 14px 16px;
-  box-shadow: 0 1px 4px rgba(114,135,226,.07);
-  border-top: 3px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  border-top: 2px solid var(--gray-200);
 }
 .sped-card.hi { border-top-color: var(--red); }
 .sped-card.med { border-top-color: var(--orange); }
 .sped-card.lo { border-top-color: var(--teal); }
-.sped-name { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.sped-name { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
 .sped-row { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; color: var(--gray-400); }
-.sped-val { font-weight: 700; color: var(--text); }
+.sped-val { font-weight: 600; color: var(--text); }
 
 /* ── YOY COMPARISON TOGGLE ── */
 .yoy-bar {
   background: var(--blue-pale);
   border: 1px solid var(--blue-light);
-  border-radius: 8px;
-  padding: 10px 16px;
+  border-radius: var(--radius);
+  padding: 9px 14px;
   display: none;
   align-items: center;
   gap: 12px;
@@ -378,8 +404,8 @@ tr:hover td { background: var(--gray-50); }
   color: var(--navy);
 }
 .yoy-bar.show { display: flex; }
-.yoy-legend { display: flex; align-items: center; gap: 6px; }
-.yoy-dot { width: 10px; height: 10px; border-radius: 50%; }
+.yoy-legend { display: flex; align-items: center; gap: 5px; }
+.yoy-dot { width: 8px; height: 8px; border-radius: 50%; }
 
 /* ── PAGES ── */
 .page { display: none; }
@@ -394,7 +420,7 @@ tr:hover td { background: var(--gray-50); }
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(26,43,109,.75);
+  background: rgba(15,31,92,.8);
   z-index: 500;
   align-items: center;
   justify-content: center;
@@ -402,66 +428,72 @@ tr:hover td { background: var(--gray-50); }
   gap: 14px;
   color: #fff;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .pdf-overlay.show { display: flex; }
-.spinner { width: 38px; height: 38px; border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+.spinner { width: 36px; height: 36px; border: 2px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media(max-width:900px) {
   .grid-2,.grid-3,.grid-wide,.grid-wide-r,.region-strip { grid-template-columns: 1fr; }
-  .main { padding: 14px; }
+  .main { padding: 16px; }
 }
 
 /* ── PREDICTIVE PAGE ── */
 .predict-banner {
   background: linear-gradient(135deg, var(--navy) 0%, var(--blue-mid) 100%);
-  padding: 18px 28px;
+  padding: 20px 32px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  border-bottom: 1px solid rgba(255,255,255,.1);
+  gap: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
-.predict-banner-text { color: #fff; font-size: 13px; line-height: 1.5; }
-.predict-banner-text strong { font-size: 14px; display: block; margin-bottom: 2px; }
-.predict-banner-text span { opacity: .7; font-size: 12px; }
+.predict-banner-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: rgba(255,255,255,.12);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.predict-banner-icon svg { opacity: .9; }
+.predict-banner-text { color: #fff; }
+.predict-banner-text strong { font-family: 'Playfair Display', serif; font-size: 16px; display: block; margin-bottom: 3px; font-weight: 600; }
+.predict-banner-text span { opacity: .6; font-size: 12px; line-height: 1.5; }
 .data-gap-strip {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 10px 28px;
-  background: #fffbeb;
+  padding: 9px 32px;
+  background: #fefce8;
   border-bottom: 1px solid #fde68a;
+  align-items: center;
 }
+.gap-strip-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #78350f; margin-right: 2px; }
 .gap-pill {
   display: flex;
   align-items: center;
   gap: 5px;
   background: #fff;
   border: 1px solid #fbbf24;
-  border-radius: 20px;
-  padding: 3px 10px;
-  font-size: 11px;
-  color: #92400e;
-  font-weight: 600;
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 10px;
+  color: #78350f;
+  font-weight: 500;
 }
 .model-box {
   background: var(--blue-pale);
   border: 1px solid var(--blue-light);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 18px 20px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .model-box-title {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .1em;
   color: var(--blue-mid);
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  margin-bottom: 14px;
 }
 .model-inputs {
   display: grid;
@@ -470,35 +502,37 @@ tr:hover td { background: var(--gray-50); }
 }
 .model-input {
   background: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 12px 14px;
   border: 1px solid var(--gray-200);
 }
 .model-input label {
   display: block;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .08em;
   color: var(--gray-400);
   margin-bottom: 6px;
 }
 .model-input .val-display {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Playfair Display', serif;
   font-size: 22px;
   color: var(--navy);
   margin-bottom: 4px;
   line-height: 1;
+  font-weight: 600;
 }
 .model-input .val-sub {
   font-size: 10px;
   color: var(--gray-400);
+  line-height: 1.45;
 }
 .model-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 16px;
   color: var(--gray-300);
   padding: 0 4px;
   flex-shrink: 0;
@@ -506,94 +540,115 @@ tr:hover td { background: var(--gray-50); }
 .model-flow {
   display: flex;
   align-items: center;
-  gap: 0;
-  flex-wrap: wrap;
   gap: 6px;
+  flex-wrap: wrap;
   margin-top: 12px;
+}
+/* Model methodology paragraph */
+.model-methodology {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-left: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.model-methodology-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--blue-mid);
+  margin-bottom: 8px;
+}
+.model-methodology p {
+  font-size: 12.5px;
+  color: var(--gray-600);
+  line-height: 1.65;
 }
 /* Sliders */
 .slider-wrap { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
 .slider-wrap input[type=range] {
   flex: 1;
   -webkit-appearance: none;
-  height: 4px;
+  height: 3px;
   background: var(--gray-200);
   border-radius: 2px;
   outline: none;
 }
 .slider-wrap input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 16px; height: 16px;
+  width: 14px; height: 14px;
   border-radius: 50%;
   background: var(--blue);
   cursor: pointer;
   border: 2px solid #fff;
-  box-shadow: 0 1px 4px rgba(114,135,226,.4);
+  box-shadow: 0 1px 4px rgba(92,115,212,.4);
 }
 .slider-val {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
   color: var(--navy);
   width: 50px;
   text-align: right;
 }
 /* Prediction output cards */
-.pred-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 12px; margin-bottom: 18px; }
+.pred-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 10px; margin-bottom: 16px; }
 .pred-kpi {
   background: #fff;
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 16px 18px;
-  border-top: 4px solid var(--blue);
-  box-shadow: 0 1px 4px rgba(114,135,226,.08);
+  border-top: 3px solid var(--blue);
+  box-shadow: var(--shadow-sm);
 }
 .pred-kpi.red { border-top-color: var(--red); }
 .pred-kpi.orange { border-top-color: var(--orange); }
 .pred-kpi.teal { border-top-color: var(--teal); }
 .pred-kpi.gold { border-top-color: var(--gold-dark); }
-.pred-kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-400); margin-bottom: 4px; }
-.pred-kpi-val { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--navy); line-height: 1; margin-bottom: 2px; }
+.pred-kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-400); margin-bottom: 5px; }
+.pred-kpi-val { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--navy); line-height: 1; margin-bottom: 3px; font-weight: 600; }
 .pred-kpi-range { font-size: 10px; color: var(--gray-400); margin-bottom: 4px; }
-.pred-kpi-delta { font-size: 11px; font-weight: 700; }
+.pred-kpi-delta { font-size: 11px; font-weight: 600; }
 /* Scenario section */
 .scenario-section {
   background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 1px 4px rgba(114,135,226,.07);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
   padding: 20px 22px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
-.scenario-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--navy); margin-bottom: 4px; }
-.scenario-sub { font-size: 12px; color: var(--gray-400); margin-bottom: 18px; }
-.slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 12px 14px; background: var(--gray-50); border-radius: 8px; border: 1px solid var(--gray-200); }
-.slider-label { font-size: 12px; font-weight: 600; color: var(--gray-600); width: 180px; flex-shrink: 0; }
+.scenario-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--navy); margin-bottom: 4px; font-weight: 600; }
+.scenario-sub { font-size: 11px; color: var(--gray-400); margin-bottom: 16px; line-height: 1.5; }
+.slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 11px 14px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200); }
+.slider-label { font-size: 12px; font-weight: 500; color: var(--gray-600); width: 180px; flex-shrink: 0; }
 .slider-label span { display: block; font-size: 10px; font-weight: 400; color: var(--gray-400); margin-top: 1px; }
 /* Calendar */
-.cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 16px; }
 .cal-card {
   background: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 14px 16px;
-  box-shadow: 0 1px 4px rgba(114,135,226,.07);
-  border-left: 4px solid var(--blue);
+  box-shadow: var(--shadow-sm);
+  border-left: 3px solid var(--blue);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 .cal-card.urgent { border-left-color: var(--red); }
 .cal-card.soon { border-left-color: var(--orange); }
 .cal-card.ok { border-left-color: var(--teal); }
-.cal-role { font-size: 12px; font-weight: 700; color: var(--navy); }
-.cal-region { font-size: 10px; color: var(--gray-400); }
-.cal-date { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--navy); }
+.cal-role { font-size: 12px; font-weight: 600; color: var(--navy); }
+.cal-region { font-size: 10px; color: var(--gray-400); text-transform: uppercase; letter-spacing: .06em; }
+.cal-date { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--navy); font-weight: 600; }
 .cal-meta { font-size: 11px; color: var(--gray-400); }
-.cal-days { font-size: 11px; font-weight: 700; }
+.cal-days { font-size: 11px; font-weight: 600; }
 .cal-days.red { color: var(--red); }
 .cal-days.orange { color: var(--orange); }
 .cal-days.green { color: var(--teal-dark); }
 /* Confidence band note */
 .confidence-note {
   background: var(--blue-pale);
-  border-radius: 7px;
+  border-radius: var(--radius);
   padding: 10px 14px;
   font-size: 12px;
   color: var(--gray-600);
@@ -601,7 +656,8 @@ tr:hover td { background: var(--gray-50); }
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  line-height: 1.5;
+  line-height: 1.55;
+  border: 1px solid var(--blue-light);
 }
 </style>
 </head>
@@ -635,7 +691,9 @@ tr:hover td { background: var(--gray-50); }
 <!-- Topbar -->
 <div class="topbar">
   <div class="topbar-brand">
-    <span class="topbar-title">Achievement First Diagnostic Dashboard</span>
+    <div class="topbar-logo">AF</div>
+    <div class="topbar-divider"></div>
+    <span class="topbar-title">Achievement First — Talent Operations Dashboard</span>
     <span class="draft-pill">Draft 1</span>
   </div>
   <div class="topbar-meta">Synthetic data · For demonstration only · SY 2026-27</div>
@@ -643,10 +701,10 @@ tr:hover td { background: var(--gray-50); }
 
 <!-- Page Nav -->
 <div class="page-nav">
-  <button class="page-btn active" id="pnav-summary" onclick="switchPage('summary')">📊 Network Summary</button>
-  <button class="page-btn" id="pnav-sped" onclick="switchPage('sped')">🎯 SPED Deep Dive</button>
-  <button class="page-btn" id="pnav-roles" onclick="switchPage('roles')">👤 Role Views</button>
-  <button class="page-btn" id="pnav-predict" onclick="switchPage('predict')">🔮 Predictive Analytics</button>
+  <button class="page-btn active" id="pnav-summary" onclick="switchPage('summary')">Network Summary</button>
+  <button class="page-btn" id="pnav-sped" onclick="switchPage('sped')">SPED Deep Dive</button>
+  <button class="page-btn" id="pnav-roles" onclick="switchPage('roles')">Role Views</button>
+  <button class="page-btn" id="pnav-predict" onclick="switchPage('predict')">Predictive Analytics</button>
 </div>
 
 <!-- ════════════════════════════════════════════ -->
@@ -665,7 +723,7 @@ tr:hover td { background: var(--gray-50); }
     <button class="filter-btn" id="s-reg-ny" onclick="setSummaryRegion('ny')">New York</button>
     <button class="filter-btn" id="s-reg-ri" onclick="setSummaryRegion('ri')">Rhode Island</button>
     <div class="vdiv"></div>
-    <button class="compare-btn" id="compareToggleBtn" onclick="openCompare()">⇄ Compare regions</button>
+    <button class="compare-btn" id="compareToggleBtn" onclick="openCompare()">Compare regions</button>
     <div class="vdiv"></div>
     <span class="ctrl-label">Year</span>
     <button class="filter-btn active" id="s-yr-now" onclick="setSummaryYear('2627')">2026-27</button>
@@ -683,7 +741,8 @@ tr:hover td { background: var(--gray-50); }
     </div>
 
     <div class="alert" id="summary-alert">
-      ⚠️ <strong>Critical — network:</strong> CT SPED open rate has risen from 20% to 65%. RI overall open rate has doubled to 35% with return rate collapsed to 46%. NY return rate fell 17pp in a single season — the steepest decline network-wide.
+      <div class="alert-icon">!</div>
+      <span><strong>Critical — network:</strong> CT SPED open rate has risen from 20% to 65%. RI overall open rate has doubled to 35% with return rate declined to 46%. NY return rate fell 17pp in a single season — the steepest decline network-wide.</span>
     </div>
 
     <div class="yoy-bar" id="yoyBar">
@@ -792,7 +851,7 @@ tr:hover td { background: var(--gray-50); }
     </div>
 
     <div class="alert">
-      🔍 <strong>Diagnostic question:</strong> Is the SPED problem a <em>supply</em> failure (not enough applicants) or a <em>retention</em> failure (teachers hired but not staying)? The data points strongly to retention — CT SPED return rate collapsed from 58% to 30% in three years.
+      <strong>Diagnostic question:</strong> Is the SPED problem a <em>supply</em> failure (not enough applicants) or a <em>retention</em> failure (teachers hired but not staying)? The data points strongly to retention — CT SPED return rate declined from 58% to 30% over three years.
     </div>
 
     <!-- SPED KPIs -->
@@ -813,7 +872,7 @@ tr:hover td { background: var(--gray-50); }
       </div>
       <div class="card">
         <div class="card-title">SPED return vs open — CT trajectory</div>
-        <div class="card-sub">Return rate collapsed as open rate surged — a retention signal, not supply</div>
+        <div class="card-sub">Return rate declined as open rate rose — a retention signal, not supply</div>
         <div class="chart-wrap"><canvas id="ch-sped-trend" height="230"></canvas></div>
       </div>
     </div>
@@ -905,7 +964,7 @@ tr:hover td { background: var(--gray-50); }
 
     <div class="rationale" onclick="toggleRationale('rat-network')">
       <div class="rationale-header">
-        <span class="rationale-label">💡 Why this view?</span>
+        <span class="rationale-label">Why this view?</span>
         <span class="rationale-toggle" id="rat-network-icon">▼</span>
       </div>
       <div class="rationale-body" id="rat-network">
@@ -941,7 +1000,7 @@ tr:hover td { background: var(--gray-50); }
 
     <div class="card" style="margin-bottom:18px">
       <div class="card-title">Hiring velocity — SY hires by month</div>
-      <div class="card-sub">Historical collapse: 100 hires confirmed by Jan 31 in 2018-19 vs only 1 in 2022-23. Open seats grew 300% between Jan 1 and May 1 in 2024-25.</div>
+      <div class="card-sub">Historical pattern: 100 hires confirmed by Jan 31 in 2018-19 vs only 1 in 2022-23. Open seats grew 300% between Jan 1 and May 1 in 2024-25.</div>
       <canvas id="ch-net-velocity" height="155"></canvas>
     </div>
 
@@ -957,7 +1016,7 @@ tr:hover td { background: var(--gray-50); }
 
     <div class="rationale" onclick="toggleRationale('rat-reg')">
       <div class="rationale-header">
-        <span class="rationale-label">💡 Why this view?</span>
+        <span class="rationale-label">Why this view?</span>
         <span class="rationale-toggle" id="rat-reg-icon">▼</span>
       </div>
       <div class="rationale-body" id="rat-reg">
@@ -1013,7 +1072,7 @@ tr:hover td { background: var(--gray-50); }
 
     <div class="rationale" onclick="toggleRationale('rat-rec')">
       <div class="rationale-header">
-        <span class="rationale-label">💡 Why this view?</span>
+        <span class="rationale-label">Why this view?</span>
         <span class="rationale-toggle" id="rat-rec-icon">▼</span>
       </div>
       <div class="rationale-body" id="rat-rec">
@@ -1075,7 +1134,11 @@ tr:hover td { background: var(--gray-50); }
 
   <!-- Banner -->
   <div class="predict-banner">
-    <div style="font-size:28px">🔮</div>
+    <div class="predict-banner-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+    </div>
     <div class="predict-banner-text">
       <strong>Predictive Analytics — Proof of Concept</strong>
       <span>Vacancy forecasting · Hiring requirement modelling · Advertising calendar prescription · Scenario analysis · All figures modelled on synthetic data; replace with live inputs to operationalise</span>
@@ -1084,11 +1147,11 @@ tr:hover td { background: var(--gray-50); }
 
   <!-- Data gap flags -->
   <div class="data-gap-strip">
-    <span style="font-size:11px;font-weight:700;color:#92400e;margin-right:4px;">⚠️ Synthetic inputs flagged:</span>
-    <span class="gap-pill">📅 Days-to-fill — estimated from warboard patterns</span>
-    <span class="gap-pill">👥 Enrollment — assumed 2% steady-state growth</span>
-    <span class="gap-pill">📂 2024-25 &amp; 2025-26 warboard data — missing years interpolated</span>
-    <span class="gap-pill">📐 Student-teacher ratio — assumed 15:1 general, 8:1 SPED</span>
+    <span class="gap-strip-label">Synthetic inputs flagged:</span>
+    <span class="gap-pill">Days-to-fill — estimated from Warboard patterns</span>
+    <span class="gap-pill">Enrollment — assumed 2% steady-state growth</span>
+    <span class="gap-pill">2024-25 &amp; 2025-26 Warboard data — missing years interpolated</span>
+    <span class="gap-pill">Student-teacher ratio — assumed 15:1 general, 8:1 SPED</span>
   </div>
 
   <div class="main">
@@ -1101,7 +1164,7 @@ tr:hover td { background: var(--gray-50); }
 
     <!-- Model inputs box -->
     <div class="model-box">
-      <div class="model-box-title">⚙️ How the model works — inputs → logic → outputs</div>
+      <div class="model-box-title">How the model works — inputs → logic → outputs</div>
       <div class="model-flow">
         <div class="model-input" style="flex:1;min-width:160px">
           <label>Input 1</label>
@@ -1132,9 +1195,17 @@ tr:hover td { background: var(--gray-50); }
       </div>
     </div>
 
+    <!-- Methodology paragraph -->
+    <div class="model-methodology">
+      <div class="model-methodology-title">How predictions are currently generated</div>
+      <p>
+        The vacancy forecast is built on a weighted three-year return rate trend using data from the 2023-24 and 2026-27 Warboards — the only two seasons available in the current files. For each region, the model calculates a weighted average return rate, with the most recent year counted twice to reflect that near-term trends are more predictive than older ones. Predicted vacancies are then derived by applying the projected return rate to current headcount, adjusted for the "Not Filling Seat" positions which are excluded from the active vacancy count. Confidence bands represent ±1 standard deviation of return rate volatility across the available years; because the dataset spans only two end-state points, these bands are deliberately wide — particularly for SPED, where small school-level sample sizes amplify uncertainty. The advertising calendar works backwards from a fixed August 28 start date, applying estimated days-to-fill by role type (sourced from the 24-25 immediate openings snapshot) plus a 20% pipeline buffer. The scenario sliders allow real-time adjustment of return rate and enrollment assumptions, with all downstream outputs — vacancies, gross hires needed, SPED exposure, and recommended post dates — recalculating accordingly. Once real multi-year Warboard data and closed Greenhouse requisitions are available, the model inputs will be replaced with actuals and confidence bands will narrow significantly.
+      </p>
+    </div>
+
     <!-- Predicted vacancy KPIs -->
     <div class="confidence-note">
-      📊 <span>All figures below show the <strong>central estimate</strong> with a <strong>low–high range</strong> in parentheses. Ranges reflect ±1 standard deviation on historical return rate volatility. SPED ranges are wider due to small school-level sample sizes.</span>
+      <span>All figures below show the <strong>central estimate</strong> with a <strong>low–high range</strong> in parentheses. Ranges reflect ±1 standard deviation on historical return rate volatility. SPED ranges are wider due to small school-level sample sizes.</span>
     </div>
 
     <div class="pred-kpi-grid" id="pred-kpis">
@@ -1175,7 +1246,7 @@ tr:hover td { background: var(--gray-50); }
     </div>
 
     <div class="model-box" style="margin-bottom:18px">
-      <div class="model-box-title">⚙️ Calendar logic — how post dates are calculated</div>
+      <div class="model-box-title">Calendar logic — how post dates are calculated</div>
       <div class="model-flow">
         <div class="model-input" style="flex:1;min-width:140px">
           <label>Step 1</label>
@@ -1310,7 +1381,7 @@ const D = {
   regions: {
     ct: { label:'Connecticut',  color:'#7287e2', open:39, ret:119, proc:7,  fill:1, nfs:24, total:185, retPct:64, openPct:21,
           sped:{open:13,total:20,openPct:65}, topRisk:'Elm City MS (56% open)',
-          alert:'CT SPED open rate has tripled from 20% to 65% — a retention collapse in three schools: Amistad MS, Elm City MS, and AF Hartford ES. Offer acceptance (78%) trails the network average by 5pp.',
+          alert:'CT SPED open rate has tripled from 20% to 65% — a retention decline concentrated in three schools: Amistad MS, Elm City MS, and AF Hartford ES. Offer acceptance (78%) trails the network average by 5pp.',
           baseline:{openPct:9, retPct:61} },
     ny: { label:'New York',     color:'#8aaa79', open:41, ret:159, proc:12, fill:0, nfs:22, total:254, retPct:63, openPct:16,
           sped:{open:12,total:32,openPct:38}, topRisk:'AF Brownsville ES (30% open)',
@@ -1318,7 +1389,7 @@ const D = {
           baseline:{openPct:9, retPct:80} },
     ri: { label:'Rhode Island', color:'#c9b800', open:62, ret:83,  proc:9,  fill:2, nfs:29, total:179, retPct:46, openPct:35,
           sped:{open:5,total:12,openPct:42},  topRisk:'AF Iluminar MS (55% open)',
-          alert:'RI is the most severe overall: 35% open rate (vs 17% in 2023-24) and return rate collapsed from 72% to 46%. With only 83 returning staff and 62 open seats, RI faces the highest absolute hiring burden relative to its network size.',
+          alert:'RI is the most severe overall: 35% open rate (vs 17% in 2023-24) and return rate declined from 72% to 46%. With only 83 returning staff and 62 open seats, RI faces the highest absolute hiring burden relative to its network size.',
           baseline:{openPct:17, retPct:72} },
   },
   yoy: {
@@ -1528,10 +1599,10 @@ function updateSummaryKPIs() {
 function updateSummaryAlert() {
   const el = document.getElementById('summary-alert');
   if (summaryRegion === 'all') {
-    el.innerHTML = '⚠️ <strong>Critical — network:</strong> CT SPED open rate has risen from 20% to 65%. RI overall open rate has doubled to 35% with return rate collapsed to 46%. NY return rate fell 17pp in a single season — the steepest decline network-wide.';
+    el.innerHTML = '<div class="alert-icon">!</div><span><strong>Critical — network:</strong> CT SPED open rate has risen from 20% to 65%. RI overall open rate has doubled to 35% with return rate declined to 46%. NY return rate fell 17pp in a single season — the steepest decline network-wide.</span>';
   } else {
     const rd = D.regions[summaryRegion];
-    el.innerHTML = `⚠️ <strong>Critical — ${rd.label}:</strong> ${rd.alert}`;
+    el.innerHTML = `<div class="alert-icon">!</div><span><strong>Critical — ${rd.label}:</strong> ${rd.alert}</span>`;
   }
 }
 
@@ -1826,7 +1897,7 @@ function buildRecruiterView() {
 
   // Reqs table
   document.getElementById('rec-table-title').textContent = 'Open requisitions — '+regionLabel+' · flagged by urgency';
-  const flagMap = {urgent:'<span class="badge b-red">🚨 Urgent</span>', monitor:'<span class="badge b-gold">⚡ Monitor</span>', ok:'<span class="badge b-teal">On Track</span>'};
+  const flagMap = {urgent:'<span class="badge b-red">Urgent</span>', monitor:'<span class="badge b-gold">Monitor</span>', ok:'<span class="badge b-teal">On Track</span>'};
   const stageMap = s => {
     if (s==='No pipeline') return '<span class="badge b-gray">No pipeline</span>';
     if (s==='Finalist') return '<span class="badge b-gold">Finalist</span>';
@@ -1924,7 +1995,7 @@ td{padding:8px 12px;border-bottom:1px solid #e2e6f0;font-size:11px}tr:last-child
   <div><h1>Achievement First Diagnostic Report</h1><p>${regionTitle} · SY 2026-27 · Generated ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</p></div>
   <span class="draft">Draft 1 · Synthetic data</span>
 </div>
-<div class="alert" id="pdf-alert">⚠️ ${document.getElementById('summary-alert').innerHTML}</div>
+<div class="alert" id="pdf-alert">! ${document.getElementById('summary-alert').innerHTML}</div>
 <div class="krow">
   <div class="k red"><div class="kl">Open Seats</div><div class="kv">${document.getElementById('k-open').textContent}</div><div class="ks">${regionTitle}</div></div>
   <div class="k teal"><div class="kl">Returns Confirmed</div><div class="kv">${document.getElementById('k-ret').textContent}</div><div class="ks">Confirmed returning</div></div>
@@ -1944,7 +2015,7 @@ td{padding:8px 12px;border-bottom:1px solid #e2e6f0;font-size:11px}tr:last-child
 <tbody>${D.schools.map(r=>{const rt=Math.round(r.open/r.total*100);return`<tr><td><strong>${r.school}</strong></td><td>${r.region}</td><td>${r.total}</td><td style="color:#f46748;font-weight:700">${r.open}</td><td style="color:${rt>30?'#f46748':'#dd8328'};font-weight:700">${rt}%</td><td>${r.sped}</td><td style="color:${r.risk==='high'?'#f46748':'#dd8328'};font-weight:700">${r.risk==='high'?'High Risk':'Monitor'}</td></tr>`;}).join('')}</tbody></table>
 <div class="sped-box">
   <h3>🚨 SPED diagnostic — Connecticut</h3>
-  <p style="font-size:11px;color:#7a2a1a">Three schools account for 85% of all CT SPED open seats. CT SPED return rate collapsed from 58% to 30%. Retention failure, not supply.</p>
+  <p style="font-size:11px;color:#7a2a1a">Three schools account for 85% of all CT SPED open seats. CT SPED return rate declined from 58% to 30%. Retention failure, not supply.</p>
   <div class="sg">
     <div class="si"><h4>Amistad MS</h4><p>4/4 SPED open · 100%</p></div>
     <div class="si"><h4>Elm City MS</h4><p>6/7 SPED open · 86%</p></div>
